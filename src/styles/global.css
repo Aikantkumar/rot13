@@ -52,10 +52,14 @@ body {
 
 .node-card {
   background-color: var(--bg-card);
-  border: 1px solid var(--border-card);
-  border-radius: 12px;
-  box-shadow: var(--card-ring);
+  border: 1px solid #000000;
+  border-radius: 0;
+  box-shadow: none;
   transition: transform 150ms ease, opacity 150ms ease, border-color 150ms ease;
+}
+
+html.dark .node-card {
+  border-color: #404040;
 }
 
 .node-card-enter {

@@ -42,11 +42,11 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
         if (field.type === 'segmented' && field.options) {
           return (
             <div key={field.key} className="space-y-1">
-              <span className="block text-[11px] font-medium text-[var(--text-muted)]">
+              <span className="block text-[11px] font-bold tracking-wide text-black/80 uppercase">
                 {field.label}
               </span>
               <div
-                className="inline-flex w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-card-muted)] p-0.5"
+                className="inline-flex w-full rounded-none border border-black bg-white p-0.5"
                 role="group"
                 aria-label={field.label}
               >
@@ -71,10 +71,10 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
                         }
                         onChange(patch);
                       }}
-                      className={`flex-1 rounded-md px-2 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                      className={`flex-1 rounded-none px-2 py-1 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black ${
                         active
-                          ? 'bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs'
-                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                          ? 'bg-black text-white'
+                          : 'text-black hover:bg-neutral-100'
                       }`}
                     >
                       {opt.label}
@@ -91,7 +91,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
             <div key={field.key} className="space-y-1">
               <label
                 htmlFor={inputId}
-                className="block text-[11px] font-medium text-[var(--text-muted)]"
+                className="block text-[11px] font-bold tracking-wide text-black/80 uppercase"
               >
                 {field.label}
               </label>
@@ -105,7 +105,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
                     [field.key]: typeof numOpt?.value === 'number' ? Number(raw) : raw,
                   });
                 }}
-                className="w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                className="w-full rounded-none border border-black bg-white px-2.5 py-1.5 text-xs font-medium text-black focus:outline-none focus:ring-2 focus:ring-black"
               >
                 {field.options.map((opt) => (
                   <option key={String(opt.value)} value={String(opt.value)}>
@@ -122,7 +122,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
             <div key={field.key} className="space-y-1">
               <label
                 htmlFor={inputId}
-                className="block text-[11px] font-medium text-[var(--text-muted)]"
+                className="block text-[11px] font-bold tracking-wide text-black/80 uppercase"
               >
                 {field.label}
               </label>
@@ -134,7 +134,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
                 step={field.step ?? 1}
                 value={Number(value)}
                 onChange={(e) => onChange({ [field.key]: Number(e.target.value) })}
-                className="w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-primary)] focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                className="w-full rounded-none border border-black bg-white px-2.5 py-1.5 font-mono text-xs text-black focus:outline-none focus:ring-2 focus:ring-black"
               />
             </div>
           );
@@ -145,9 +145,9 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
             <label
               key={field.key}
               htmlFor={inputId}
-              className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-[var(--border-card)] bg-[var(--bg-card-muted)]/50 px-2.5 py-1.5"
+              className="flex cursor-pointer items-center justify-between gap-2 rounded-none border border-black bg-white px-2.5 py-1.5"
             >
-              <span className="text-xs font-medium text-[var(--text-secondary)]">
+              <span className="text-xs font-bold text-black">
                 {field.label}
               </span>
               <input
@@ -155,7 +155,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
                 type="checkbox"
                 checked={Boolean(value)}
                 onChange={(e) => onChange({ [field.key]: e.target.checked })}
-                className="h-4 w-4 rounded border-[var(--border-card)] accent-blue-600"
+                className="h-4 w-4 rounded-none border border-black accent-black"
               />
             </label>
           );
@@ -165,7 +165,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
           <div key={field.key} className="space-y-1">
             <label
               htmlFor={inputId}
-              className="block text-[11px] font-medium text-[var(--text-muted)]"
+              className="block text-[11px] font-bold tracking-wide text-black/80 uppercase"
             >
               {field.label}
             </label>
@@ -175,7 +175,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
               value={String(value)}
               placeholder={field.placeholder}
               onChange={(e) => onChange({ [field.key]: e.target.value })}
-              className={`w-full rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 ${
+              className={`w-full rounded-none border border-black bg-white px-2.5 py-1.5 text-xs text-black placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-black ${
                 field.monospace ? 'font-mono' : ''
               }`}
             />

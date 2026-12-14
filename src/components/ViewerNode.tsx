@@ -93,16 +93,18 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
       )}
 
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-card)] px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-black bg-[var(--bg-card)] px-3 py-2 dark:border-neutral-700">
         <div className="flex items-center gap-2">
           <span
             className={`h-2 w-2 rounded-full ${statusColor}`}
             title={`Status: ${state.status}`}
             aria-label={`Status: ${state.status}`}
           />
-          <span className="text-sm font-semibold text-[var(--text-primary)]">{title}</span>
+          <span className="text-sm font-black tracking-wide text-[var(--text-primary)] uppercase">
+            {title}
+          </span>
           {readOnly && (
-            <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300">
+            <span className="border border-black bg-[#fcc20f] px-1.5 py-0.5 text-[10px] font-bold text-black uppercase">
               Read-only
             </span>
           )}
@@ -113,7 +115,7 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
           value={format}
           aria-label={`${title} format`}
           onChange={(e) => onChangeFormat(e.target.value as ViewerFormat)}
-          className="rounded-md border border-[var(--border-card)] bg-[var(--bg-card-muted)] px-2 py-1 text-xs font-medium text-[var(--text-primary)] focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+          className="rounded-none border border-black bg-[var(--bg-card-muted)] px-2 py-1 text-xs font-bold text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-black dark:border-neutral-600"
         >
           {FORMAT_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -124,7 +126,7 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
       </div>
 
       {/* Body */}
-      <div className="flex flex-col gap-2 p-3.5">
+      <div className={`flex flex-col gap-2 p-3.5 text-black ${isInput ? 'bg-[#a5b8c0]' : 'bg-[#9ab6c8]'}`}>
         <label htmlFor={textareaId} className="sr-only">
           {title} content
         </label>
@@ -142,29 +144,29 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
           }
           rows={6}
           spellCheck={false}
-          className={`w-full resize-y rounded-lg border border-[var(--border-card)] bg-[var(--bg-page)] p-2.5 text-sm leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 ${
+          className={`w-full resize-y rounded-none border border-black bg-white p-2.5 text-sm leading-relaxed text-black placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-black ${
             format !== 'text' ? 'font-mono text-xs' : ''
-          } ${readOnly ? 'cursor-default opacity-85' : ''}`}
+          } ${readOnly ? 'cursor-default opacity-90' : ''}`}
         />
 
         {state.status === 'error' && state.error && (
           <div
             role="alert"
-            className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs text-red-600 dark:text-red-400"
+            className="rounded-none border border-black bg-white px-2.5 py-1.5 text-xs font-medium text-red-700"
           >
             {state.error}
           </div>
         )}
 
         {state.status === 'waiting' && (
-          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-700 dark:text-amber-300">
+          <div className="rounded-none border border-black bg-[#fcc20f] px-2.5 py-1.5 text-xs font-bold text-black">
             Waiting for valid input
           </div>
         )}
 
         {/* Footer controls */}
         <div className="flex items-center justify-between gap-2 pt-0.5">
-          <span className="font-mono text-[11px] text-[var(--text-muted)]">
+          <span className="font-mono text-[11px] font-bold text-black/80">
             {charCount} ch · {byteCount} B
           </span>
 
@@ -173,7 +175,7 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
               type="button"
               onClick={() => onCopy(value)}
               aria-label={`Copy ${title.toLowerCase()}`}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-card)] px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="inline-flex items-center gap-1 rounded-none border border-black bg-white px-2 py-1 text-[11px] font-bold text-black hover:bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
             >
               <Copy className="h-3 w-3" aria-hidden="true" />
               Copy
@@ -184,7 +186,7 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
                 type="button"
                 onClick={handlePasteClick}
                 aria-label={`Paste into ${title.toLowerCase()}`}
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border-card)] px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="inline-flex items-center gap-1 rounded-none border border-black bg-white px-2 py-1 text-[11px] font-bold text-black hover:bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
               >
                 <Clipboard className="h-3 w-3" aria-hidden="true" />
                 Paste
@@ -196,7 +198,7 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
                 type="button"
                 onClick={onClear}
                 aria-label={`Clear ${title.toLowerCase()}`}
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border-card)] px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)] hover:bg-red-500/10 hover:text-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="inline-flex items-center gap-1 rounded-none border border-black bg-white px-2 py-1 text-[11px] font-bold text-black hover:bg-red-100 hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
               >
                 <Trash2 className="h-3 w-3" aria-hidden="true" />
               </button>

@@ -31,6 +31,15 @@ interface EncoderNodeProps {
   registerNodeRef: (nodeId: string, el: HTMLDivElement | null) => void;
 }
 
+const ENCODER_TINT_MAP: Record<string, string> = {
+  rot13: 'bg-[#c0d4a7]',
+  'enigma-machine': 'bg-[#d77a7a]',
+  'affine-cipher': 'bg-[#e6915d]',
+  'bifid-cipher': 'bg-[#b3bd95]',
+  'bacon-cipher': 'bg-[#9ab6c8]',
+  rc4: 'bg-[#8c9ae0]',
+};
+
 export const EncoderNode: React.FC<EncoderNodeProps> = ({
   encoder,
   index,
@@ -49,6 +58,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
 }) => {
   const [collapsed, setCollapsed] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
+  const tintClass = ENCODER_TINT_MAP[encoder.type] ?? 'bg-[#a5b8c0]';
 
   const statusColor =
     state.status === 'error'
@@ -94,7 +104,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
       />
 
       {/* Header */}
-      <div className="flex items-center justify-between gap-1.5 border-b border-[var(--border-card)] px-2.5 py-2">
+      <div className="flex items-center justify-between gap-1.5 border-b border-black bg-[var(--bg-card)] px-3 py-2 dark:border-neutral-700">
         <div className="flex min-w-0 items-center gap-1.5">
           <span
             className="cursor-grab text-[var(--text-muted)] active:cursor-grabbing"
@@ -108,7 +118,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
             title={`Status: ${state.status}`}
             aria-label={`Status: ${state.status}`}
           />
-          <span className="truncate text-sm font-semibold text-[var(--text-primary)]">
+          <span className="truncate text-sm font-black tracking-wide text-[var(--text-primary)] uppercase">
             {encoder.meta.name}
           </span>
         </div>
@@ -120,7 +130,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
             disabled={index === 0}
             aria-label={`Move ${encoder.meta.name} left`}
             title="Move left"
-            className="rounded p-1 text-[var(--text-muted)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)] disabled:opacity-30"
+            className="rounded-none p-1 text-[var(--text-muted)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)] disabled:opacity-30"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
           </button>
@@ -130,7 +140,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
             disabled={index === totalEncoders - 1}
             aria-label={`Move ${encoder.meta.name} right`}
             title="Move right"
-            className="rounded p-1 text-[var(--text-muted)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)] disabled:opacity-30"
+            className="rounded-none p-1 text-[var(--text-muted)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)] disabled:opacity-30"
           >
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
@@ -139,7 +149,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
             onClick={() => setCollapsed((c) => !c)}
             aria-label={collapsed ? `Expand ${encoder.meta.name}` : `Collapse ${encoder.meta.name}`}
             aria-expanded={!collapsed}
-            className="rounded p-1 text-[var(--text-muted)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)]"
+            className="rounded-none p-1 text-[var(--text-muted)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)]"
           >
             {collapsed ? (
               <ChevronDown className="h-3.5 w-3.5" />
@@ -152,7 +162,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
             onClick={() => onRemove(encoder.id)}
             aria-label={`Remove ${encoder.meta.name}`}
             title="Remove brick"
-            className="rounded p-1 text-[var(--text-muted)] hover:bg-red-500/10 hover:text-red-600"
+            className="rounded-none p-1 text-[var(--text-muted)] hover:bg-red-500/10 hover:text-red-600"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -160,9 +170,9 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
       </div>
 
       {/* Direction toggle bar */}
-      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-card)] bg-[var(--bg-card-muted)]/40 px-3 py-1.5">
+      <div className="flex items-center justify-between gap-2 border-b border-black bg-[var(--bg-card-muted)] px-3 py-1.5 dark:border-neutral-700">
         <div
-          className="inline-flex rounded-md border border-[var(--border-card)] bg-[var(--bg-card)] p-0.5"
+          className="inline-flex rounded-none border border-black bg-[var(--bg-card)] p-0.5 dark:border-neutral-600"
           role="group"
           aria-label={`${encoder.meta.name} direction`}
         >
@@ -173,9 +183,9 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
                 key={dir}
                 type="button"
                 onClick={() => onChangeDirection(encoder.id, dir)}
-                className={`rounded px-2.5 py-0.5 text-[11px] font-semibold capitalize transition-colors ${
+                className={`rounded-none px-2.5 py-0.5 text-[11px] font-bold uppercase transition-colors ${
                   active
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-black text-white dark:bg-white dark:text-black'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
@@ -190,7 +200,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
           onClick={() => setShowInfo((s) => !s)}
           aria-label={`About ${encoder.meta.name}`}
           aria-expanded={showInfo}
-          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)]"
+          className="inline-flex items-center gap-1 rounded-none border border-black bg-[var(--bg-card)] px-2 py-0.5 text-[11px] font-bold text-[var(--text-primary)] hover:bg-[var(--bg-card-muted)] dark:border-neutral-600"
         >
           <Info className="h-3.5 w-3.5" />
           Info
@@ -199,19 +209,17 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
 
       {/* Body */}
       {!collapsed && (
-        <div className="space-y-3 p-3.5">
-          <p className="text-xs leading-snug text-[var(--text-secondary)]">
-            {encoder.meta.description}
-          </p>
+        <div className={`space-y-3 p-3.5 text-black ${tintClass}`}>
+          <p className="text-xs leading-snug text-black">{encoder.meta.description}</p>
 
           {showInfo && (
-            <div className="rounded-lg border border-[var(--border-card)] bg-[var(--bg-card-muted)]/60 p-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            <div className="rounded-none border border-black bg-white/90 p-2.5 text-xs leading-relaxed text-black">
               {encoder.meta.explainer}
             </div>
           )}
 
           {encoder.meta.securityNotice && (
-            <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-xs text-amber-800 dark:text-amber-300">
+            <div className="flex items-start gap-2 rounded-none border border-black bg-[#fcc20f] px-2.5 py-2 text-xs font-medium text-black">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{encoder.meta.securityNotice}</span>
             </div>
@@ -226,32 +234,32 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
           />
 
           {state.telemetry?.rotorPositions && (
-            <div className="flex items-center justify-between rounded-lg border border-[var(--border-card)] bg-[var(--bg-card-muted)] px-2.5 py-1.5 text-xs">
-              <span className="text-[var(--text-muted)]">Live Rotor Pos:</span>
-              <span className="font-mono font-bold tracking-widest text-[var(--text-primary)]">
+            <div className="flex items-center justify-between rounded-none border border-black bg-white px-2.5 py-1.5 text-xs text-black">
+              <span className="font-bold text-black/75">Live Rotor Pos:</span>
+              <span className="font-mono font-bold tracking-widest text-black">
                 {state.telemetry.rotorPositions}
               </span>
             </div>
           )}
 
           {state.telemetry?.bytes && (
-            <div className="flex items-center justify-between rounded-lg border border-[var(--border-card)] bg-[var(--bg-card-muted)] px-2.5 py-1.5 text-xs">
-              <span className="text-[var(--text-muted)]">Bytes:</span>
-              <span className="font-mono text-[var(--text-primary)]">{state.telemetry.bytes}</span>
+            <div className="flex items-center justify-between rounded-none border border-black bg-white px-2.5 py-1.5 text-xs text-black">
+              <span className="font-bold text-black/75">Bytes:</span>
+              <span className="font-mono text-black">{state.telemetry.bytes}</span>
             </div>
           )}
 
           {state.status === 'error' && state.error && (
             <div
               role="alert"
-              className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs text-red-600 dark:text-red-400"
+              className="rounded-none border border-black bg-white px-2.5 py-1.5 text-xs font-medium text-red-700"
             >
               {state.error}
             </div>
           )}
 
           {state.status === 'waiting' && (
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-700 dark:text-amber-300">
+            <div className="rounded-none border border-black bg-[#fcc20f] px-2.5 py-1.5 text-xs font-bold text-black">
               Waiting for valid input
             </div>
           )}
