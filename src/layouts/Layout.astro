@@ -1,23 +1,100 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'ROT 13',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any (Web Browser)',
+    url: `https://rot-13.com${canonicalPath}`,
+    description,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  },
+} = Astro.props;
+
+const canonicalUrl = `https://rot-13.com${canonicalPath}`;
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
+    <div class="min-h-screen border-[6px] border-black dark:border-neutral-800">
+      <!-- Top Catalog Banner -->
+      <header class="flex flex-wrap items-center justify-between gap-3 bg-black px-4 py-3 text-white">
+        <div class="flex items-center gap-3">
+          <a
+            href="/"
+            class="inline-flex items-center gap-2 font-black tracking-tight text-white no-underline hover:opacity-90"
+          >
+            <span class="bg-[#e91d2a] px-2 py-0.5 text-sm font-black tracking-wider text-white">
+              ROT 13
+            </span>
+            <span class="text-sm font-bold tracking-wide text-neutral-300">rot-13.com</span>
+          </a>
+          <span class="hidden text-xs text-neutral-400 sm:inline">
+            Modular Cipher &amp; Encoding Pipeline
+          </span>
+        </div>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-3 text-xs font-bold">
+          <a href="/pipes/rot13" class="text-neutral-200 hover:text-white">ROT13</a>
+          <a href="/pipes/enigma-machine" class="text-neutral-200 hover:text-white">Enigma</a>
+          <a href="/pipes/affine-cipher" class="text-neutral-200 hover:text-white">Affine</a>
+          <a href="/pipes/bifid-cipher" class="text-neutral-200 hover:text-white">Bifid</a>
+          <a href="/pipes/bacon-cipher" class="text-neutral-200 hover:text-white">Bacon</a>
+          <a href="/pipes/rc4" class="text-neutral-200 hover:text-white">RC4</a>
+          <span class="hidden border border-black bg-[#fcc20f] px-2 py-0.5 text-[11px] font-black text-black md:inline">
+            100% CLIENT-SIDE
+          </span>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="border-t border-[var(--border-card)] bg-[var(--bg-card)] px-4 py-6 text-xs text-[var(--text-muted)]">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
+          <div>
+            <strong class="text-[var(--text-primary)]">ROT 13 (rot-13.com)</strong> — All cipher
+            operations run locally in your browser. Keys and plaintext are never transmitted to any
+            server.
+          </div>
+          <div class="flex items-center gap-4">
+            <a href="/sitemap.xml" class="underline hover:text-[var(--text-primary)]">Sitemap</a>
+            <a href="/robots.txt" class="underline hover:text-[var(--text-primary)]">Robots</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

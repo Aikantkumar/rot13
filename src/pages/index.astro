@@ -1,11 +1,96 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { PipelineApp } from '../components/PipelineApp';
 import Layout from '../layouts/Layout.astro';
+import { TOOL_PRESETS } from '../store/presets';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const rot13Preset = TOOL_PRESETS[0];
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="ROT 13 — Modular Cipher & Encoding Pipeline | rot-13.com"
+  description="Free client-side modular cipher pipeline for ROT13, Enigma Machine, Affine Cipher, Bifid Cipher, Bacon's Cipher, and RC4. Real-time bidirectional propagation."
+  canonicalPath="/"
+>
+  <section class="border-b border-[var(--border-card)] bg-[var(--bg-card)] px-4 py-5">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-black tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          ROT 13 &amp; Modular Cipher Pipeline
+        </h1>
+        <p class="mt-1 text-sm text-[var(--text-secondary)]">
+          Chain classical and stream ciphers left-to-right with instant bidirectional propagation.
+          Edit either Input or Output.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <a
+          href="/pipes/enigma-machine"
+          class="border border-black bg-[#fcc20f] px-3 py-1.5 font-bold text-black hover:opacity-90"
+        >
+          Try Enigma Machine →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PipelineApp
+    client:load
+    presetSlug="home-rot13"
+    initialInput={rot13Preset.defaultInput}
+    initialOutputFormat={rot13Preset.defaultOutputFormat}
+    initialBricks={rot13Preset.bricks}
+  />
+
+  <!-- Catalog Ribbon Tool Grid -->
+  <section class="mx-auto max-w-6xl px-4 py-10">
+    <div class="mb-5 flex items-baseline justify-between gap-2">
+      <h2 class="text-xl font-black tracking-tight text-[var(--text-primary)]">
+        Cipher &amp; Encoding Tools
+      </h2>
+      <span class="text-xs text-[var(--text-muted)]">Select a preset pipeline</span>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        TOOL_PRESETS.map((tool) => (
+          <div class="border border-black bg-[var(--bg-card)] dark:border-neutral-700">
+            <div class="flex items-center justify-between border-b border-black bg-[var(--bg-card)] px-3 py-2 dark:border-neutral-700">
+              <a
+                href={`/pipes/${tool.slug}`}
+                class="text-sm font-black tracking-wide text-[var(--text-primary)] uppercase hover:underline"
+              >
+                {tool.name}
+              </a>
+              <span class="text-[10px] font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                {tool.category}
+              </span>
+            </div>
+            <div class={`p-3.5 text-black ${tool.tintClass}`}>
+              <p class="text-sm leading-snug">{tool.explainer.whatItIs}</p>
+              <div class="mt-3 flex flex-wrap items-center gap-2 text-xs font-bold">
+                <a
+                  href={`/pipes/${tool.slug}`}
+                  class="border border-black bg-white px-2.5 py-1 text-black hover:bg-neutral-100"
+                >
+                  Open Pipe
+                </a>
+                <a
+                  href={`/pipes/${tool.slug}-encoder`}
+                  class="underline hover:opacity-80"
+                >
+                  Encoder
+                </a>
+                <a
+                  href={`/pipes/${tool.slug}-decoder`}
+                  class="underline hover:opacity-80"
+                >
+                  Decoder
+                </a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
 </Layout>

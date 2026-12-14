@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rot-13.com/sitemap.xml
