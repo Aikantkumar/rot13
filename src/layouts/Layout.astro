@@ -4,14 +4,18 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  keywords?: string;
   canonicalPath?: string;
+  ogImage?: string;
   jsonLd?: Record<string, unknown>;
 }
 
 const {
   title,
   description,
+  keywords = 'rot, rot 13, rot 13 encode, rot 13 decode, rot13 encoder, rot13 decoder, caesar cipher encode decode, enigma machine encode decode, affine cipher encode decode, bifid cipher encode decode, bacon cipher encode decode, rc4 stream cipher, cipher, encoding, decoding, online cipher tool',
   canonicalPath = '/',
+  ogImage = '/og-image.svg',
   jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -19,6 +23,7 @@ const {
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any (Web Browser)',
     url: `https://rot-13.com${canonicalPath}`,
+    image: `https://rot-13.com${ogImage}`,
     description,
     offers: {
       '@type': 'Offer',
@@ -29,6 +34,8 @@ const {
 } = Astro.props;
 
 const canonicalUrl = `https://rot-13.com${canonicalPath}`;
+const ogImageUrl = `https://rot-13.com${ogImage}`;
+const siteName = 'ROT 13 — rot-13.com';
 ---
 
 <!doctype html>
@@ -37,6 +44,11 @@ const canonicalUrl = `https://rot-13.com${canonicalPath}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="index, follow" />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="ROT 13" />
+    <meta name="publisher" content="rot-13.com" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -44,6 +56,18 @@ const canonicalUrl = `https://rot-13.com${canonicalPath}`;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@rot13com" />
+    <meta name="twitter:creator" content="@rot13com" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">

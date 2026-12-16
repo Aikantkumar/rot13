@@ -263,6 +263,9 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
   };
 
   const handleChangeDirection = (id: string, direction: BrickDirection) => {
+    const target = encoders.find((enc) => enc.id === id);
+    if (!target || target.direction === direction) return;
+
     setEncoders((prev) =>
       prev.map((enc) => {
         if (enc.id !== id) return enc;
@@ -270,7 +273,15 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
         return enc;
       }),
     );
-    setEncoders((prev) => [...prev]);
+
+    if (outputText && runResult?.outputState.status === 'ok') {
+      const prevInputFormat = inputFormat;
+      const prevOutputFormat = outputFormat;
+      setInputFormat(prevOutputFormat);
+      setOutputFormat(prevInputFormat);
+      setInputText(outputText);
+    }
+
     setLastEditedSide('input');
   };
 

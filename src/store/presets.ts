@@ -14,6 +14,7 @@ export interface ToolPreset {
   tintClass: string;
   title: string;
   metaDescription: string;
+  keywords?: string;
   h1: string;
   defaultInput: string;
   defaultOutputFormat: ViewerFormat;
@@ -37,10 +38,12 @@ export const TOOL_PRESETS: ToolPreset[] = [
     name: 'ROT13',
     category: 'Simple substitution',
     tintClass: 'bg-[#c0d4a7]',
-    title: 'ROT13 Encoder & Decoder — Online Pipe Tool | ROT 13',
+    title: 'ROT 13 Encoder & Decoder — Free Online Rot13 Translator | rot-13.com',
     metaDescription:
-      'Encode and decode ROT13, ROT5, ROT18, and ROT47 instantly in your browser. Chain multiple ciphers with live bidirectional propagation.',
-    h1: 'ROT13 Cipher',
+      'Encode and decode ROT 13 instantly with our free online rot13 translator. Supports rot13 encoding decoding, rot13 cipher, rot13 online encoder, and rot13 online decoder — runs 100% client-side in your browser.',
+    keywords:
+      'rot 13, rot13, rot13 translator, rot13 encoding decoding, rot13 cipher, rot13 online decoder, rot13 online encoder, rot13 encode decode, rot13 online, caesar cipher, letter substitution cipher',
+    h1: 'ROT 13 Encoder & Decoder — Free Online Rot13 Translator',
     defaultInput: 'Hello, World!',
     defaultOutputFormat: 'text',
     bricks: [{ type: 'rot13', direction: 'encode', settings: { variant: 'rot13' } }],
@@ -65,10 +68,12 @@ export const TOOL_PRESETS: ToolPreset[] = [
     name: 'Enigma Machine',
     category: 'Cipher machines',
     tintClass: 'bg-[#d77a7a]',
-    title: 'Enigma Machine Simulator (I, M3, M4) — Online Pipe | ROT 13',
+    title: 'Enigma Machine Simulator (I, M3, M4) — Online Encoder & Decoder | rot-13.com',
     metaDescription:
-      'Authentic browser-based Enigma I, M3, and M4 simulator with double-stepping rotors, ring settings, reflectors, and plugboard.',
-    h1: 'Enigma Machine Simulator',
+      'Encode and decode with the Enigma machine online. Authentic Enigma I, M3, and M4 simulator supporting enigma machine encoding decoding, enigma machine cipher, enigma machine online encoder, and enigma machine online decoder — runs 100% client-side.',
+    keywords:
+      'enigma machine, enigma machine encoding decoding, enigma machine cipher, enigma machine online decoder, enigma machine online encoder, enigma machine simulator, enigma encode decode, enigma i m3 m4, rotor cipher, cipher machine',
+    h1: 'Enigma Machine — Online Encoder & Decoder',
     defaultInput: 'AAAAA',
     defaultOutputFormat: 'text',
     bricks: [
@@ -114,10 +119,12 @@ export const TOOL_PRESETS: ToolPreset[] = [
     name: 'Affine Cipher',
     category: 'Simple substitution',
     tintClass: 'bg-[#e6915d]',
-    title: 'Affine Cipher Encoder & Decoder — Online Pipe | ROT 13',
+    title: 'Affine Cipher Encoder & Decoder — Free Online Ax+B Mod 26 Tool | rot-13.com',
     metaDescription:
-      'Encrypt and decrypt with the Affine cipher E(x) = (ax + b) mod 26. Automatic modular inverse decoding and coprime multiplier validation.',
-    h1: 'Affine Cipher',
+      'Free online affine cipher encoder and decoder. Encrypt and decrypt with E(x) = (ax + b) mod 26, automatic modular inverse decoding, and coprime multiplier validation — runs 100% client-side.',
+    keywords:
+      'affine cipher, affine cipher decoder encoder, affine cipher inverse ax+b mod m inverse formula, affine cipher encode decode, affine cipher online, modular inverse formula, monoalphabetic substitution cipher',
+    h1: 'Affine Cipher Encoder & Decoder — Free Online Ax+B Mod 26 Tool',
     defaultInput: 'AFFINE CIPHER',
     defaultOutputFormat: 'text',
     bricks: [{ type: 'affine-cipher', direction: 'encode', settings: { a: 5, b: 8 } }],
@@ -142,10 +149,12 @@ export const TOOL_PRESETS: ToolPreset[] = [
     name: 'Bifid Cipher',
     category: 'Polybius square',
     tintClass: 'bg-[#b3bd95]',
-    title: 'Bifid Cipher Encoder & Decoder — Online Pipe | ROT 13',
+    title: 'Bifid Cipher Encoder & Decoder — Free Online Bifid Cipher Tool | rot-13.com',
     metaDescription:
-      'Encode and decode with the Bifid Polybius square cipher. Supports custom keywords, period grouping, and configurable alphabets.',
-    h1: 'Bifid Cipher',
+      'Encode and decode with the Bifid cipher online. Free bifid cipher encoder and bifid cipher decoder supporting bifid cipher encryption and bifid cipher decryption, custom keywords, period grouping, and a 5×5 Polybius square — runs 100% client-side.',
+    keywords:
+      'bifid cipher, bifid cipher decoder, bifid cipher encoder, bifid cipher decryption, bifid cipher encryption, bifid cipher encode decode, bifid cipher online, bifid cipher tool, bifid cipher Polybius square, Delastelle cipher, classical cipher encode decode, fractionation cipher',
+    h1: 'Bifid Cipher Encoder & Decoder — Free Online Bifid Cipher Tool',
     defaultInput: 'FLEE AT ONCE',
     defaultOutputFormat: 'text',
     bricks: [
@@ -168,7 +177,7 @@ export const TOOL_PRESETS: ToolPreset[] = [
     workedExample: {
       input: 'FLEE',
       output: 'HAAZ',
-      settingsNote: 'Default 5×5 square (I/J merged) · Period 0',
+      settingsNote: 'Default 5×5 square (I/J merged) · Period 5',
     },
   },
   {
@@ -176,10 +185,12 @@ export const TOOL_PRESETS: ToolPreset[] = [
     name: "Bacon's Cipher",
     category: 'Simple substitution',
     tintClass: 'bg-[#9ab6c8]',
-    title: "Bacon's Cipher Encoder & Decoder — Online Pipe | ROT 13",
+    title: 'Bacon Cipher Encoder & Decoder — Free Online Bacon Cipher Translator | rot-13.com',
     metaDescription:
-      "Convert text to and from Francis Bacon's 5-bit binary cipher (24-letter and 26-letter variants, A/B or 0/1 symbols).",
-    h1: "Bacon's Cipher",
+      'Encode and decode text with the Bacon cipher online. Free bacon cipher encoder, bacon cipher decoder, and bacon cipher translator supporting 24-letter and 26-letter variants, A/B and 0/1 symbols — runs 100% client-side in your browser.',
+    keywords:
+      'bacon cipher, bacon cipher decoder, bacon cipher encoder, bacon cipher translator, bacon cipher encryptor, bacon cipher decryptor, bacon cipher encode decode, bacon cipher online, francis bacon cipher, bacon biliteral cipher, steganography cipher, 5-bit binary cipher',
+    h1: 'Bacon Cipher Encoder & Decoder — Free Online Bacon Cipher Translator',
     defaultInput: 'BACON',
     defaultOutputFormat: 'text',
     bricks: [
@@ -191,13 +202,13 @@ export const TOOL_PRESETS: ToolPreset[] = [
     ],
     explainer: {
       whatItIs:
-        'A steganographic substitution cipher that encodes each letter into a 5-character binary code using two distinct symbols (A/B or 0/1).',
+        'A steganographic substitution cipher that encodes each letter into a 5-character binary code using two distinct symbols (A/B or 0/1). Also known as the Francis Bacon cipher or Bacon biliteral cipher.',
       history:
-        'Created by Sir Francis Bacon in 1605, originally designed to hide secret messages inside normal printed text by varying between two typefaces.',
+        'Created by Sir Francis Bacon in 1605, originally designed to hide secret messages inside normal printed text by varying between two typefaces — an early form of steganography.',
       howItWorks:
-        'Each letter maps to its 5-bit index (0–25 in the 26-letter variant, or 0–23 with I=J and U=V in the classic 24-letter variant). Decoding ignores whitespace.',
+        'Each letter maps to its 5-bit index (0–25 in the 26-letter variant, or 0–23 with I=J and U=V in the classic 24-letter variant). Decoding ignores whitespace and maps each 5-symbol group back to a letter.',
       securityNote:
-        "Bacon's cipher is an encoding rather than a keyed cipher—anyone who knows the symbol mapping can decode it immediately.",
+        "Bacon's cipher is an encoding rather than a keyed cipher—anyone who knows the symbol mapping can decode it immediately. Use for puzzles and education, not for securing sensitive data.",
     },
     workedExample: {
       input: 'AB',
@@ -210,10 +221,12 @@ export const TOOL_PRESETS: ToolPreset[] = [
     name: 'RC4 Stream Cipher',
     category: 'Modern cryptography',
     tintClass: 'bg-[#8c9ae0]',
-    title: 'RC4 Stream Cipher (Encrypt & Decrypt) — Online Pipe | ROT 13',
+    title: 'RC4 Cipher Encoder & Decoder — Free Online RC4 Translator | rot-13.com',
     metaDescription:
-      'Interactive RC4 and RC4-dropN stream cipher tool with Text, Hex, and Base64 keys. Runs locally in your browser.',
-    h1: 'RC4 Stream Cipher',
+      'Encrypt and decrypt with the RC4 stream cipher online. Free RC4 cipher encoder, RC4 cipher decoder, and RC4 cipher translator supporting Text, Hex, and Base64 keys, RC4-dropN, and Hex/Base64 output — runs 100% client-side in your browser.',
+    keywords:
+      'rc4 cipher, rc4 cipher decoder, rc4 cipher encoder, rc4 cipher translator, rc4 cipher encryptor, rc4 cipher decryptor, rc4 encryption, rc4 encryption decryption, rc4 stream cipher, rc4 online encoder, rc4 online decoder, rc4 dropn, rivest cipher 4, symmetric stream cipher',
+    h1: 'RC4 Cipher Encoder & Decoder — Free Online RC4 Translator',
     defaultInput: 'Plaintext',
     defaultOutputFormat: 'hex',
     bricks: [
@@ -225,7 +238,7 @@ export const TOOL_PRESETS: ToolPreset[] = [
     ],
     explainer: {
       whatItIs:
-        'RC4 (Rivest Cipher 4) is a byte-oriented symmetric stream cipher that XORs plaintext bytes with a pseudorandom keystream.',
+        'RC4 (Rivest Cipher 4) is a byte-oriented symmetric stream cipher that XORs plaintext bytes with a pseudorandom keystream generated from a key.',
       history:
         'Designed by Ron Rivest in 1987 for RSA Security and widely used in WEP, early SSL/TLS, and PDF encryption before weaknesses were discovered.',
       howItWorks:
