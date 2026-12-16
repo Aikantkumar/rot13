@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+---
+<Layout
+  title="Page Not Found — rot-13.com"
+  description="The page you're looking for doesn't exist on rot-13.com. Try our free cipher tools: ROT 13, Enigma Machine, Affine, Bifid, Bacon, and RC4."
+  canonicalPath="/404"
+  keywords="404, page not found, rot-13.com, cipher tools, encoding decoding"
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 border-t border-black bg-[var(--bg-page)]">
+    <div class="border border-black bg-[var(--bg-card)] p-6 sm:p-10 text-center">
+      <div class="border-b border-black bg-[#e91d2a] px-4 py-3 mb-6 inline-block">
+        <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl uppercase">
+          404 &mdash; Page Not Found
+        </h1>
+      </div>
+
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-8">
+        Sorry &mdash; we couldn&rsquo;t find the page you&rsquo;re looking for. It may have been moved or the address may
+        be mistyped.
+      </p>
+
+      <div class="space-y-4 mb-10">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 border border-black bg-black px-4 py-2 font-black text-white tracking-wide uppercase hover:opacity-90"
+        >
+          &larr; Return to Home
+        </a>
+        <a
+          href="/pipes/rot13"
+          class="inline-block border border-black bg-[var(--bg-card)] px-4 py-2 font-black text-[var(--text-primary)] tracking-wide uppercase hover:bg-[#fcc20f]"
+        >
+          Try ROT 13 Encoder
+        </a>
+        <a
+          href="/pipes/rc4"
+          class="inline-block border border-black bg-[var(--bg-card)] px-4 py-2 font-black text-[var(--text-primary)] tracking-wide uppercase hover:bg-[#fcc20f]"
+        >
+          Try RC4 Cipher Tool
+        </a>
+      </div>
+
+      <p class="text-sm text-[var(--text-muted)] font-serif leading-relaxed">
+        rot-13.com &mdash; Free online cipher encoding and decoding. All tools run 100% client-side in your browser.
+      </p>
+    </div>
+  </section>
+</Layout>
