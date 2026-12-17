@@ -1,0 +1,501 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+---
+<Layout
+  title="Ciphers Guide — Types, History & How Ciphers Work | rot-13.com"
+  description="Complete informational guide to ciphers: Caesar, Affine, Vigenère, Enigma, ROT13, Bacon, A1Z26, alphabetical substitution, and rail fence cipher. Educational resource about cipher types and cryptography."
+  canonicalPath="/ciphers"
+  keywords="ciphers, types of ciphers, Caesar cipher, Affine cipher, Vigenere cipher, Enigma machine, ROT13, Bacon cipher, A1Z26, alphabetical substitution, rail fence cipher, cipher guide, cryptography"
+>
+  <section class="mx-auto max-w-5xl px-4 py-10 border-t border-black bg-[var(--bg-page)]">
+    <div class="border border-black bg-[var(--bg-card)] p-6 sm:p-10">
+      <div class="border-b border-black bg-[#c0d4a7] px-4 py-3 mb-6">
+        <h1 class="text-3xl font-black tracking-tight text-[var(--text-primary)] sm:text-4xl uppercase">
+          Ciphers Guide
+        </h1>
+        <p class="mt-2 text-sm text-[var(--text-muted)] uppercase tracking-wider">
+          Types, history, and how classical ciphers work
+        </p>
+      </div>
+
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+        A <strong>cipher</strong> is a method for transforming information so that its meaning is hidden from anyone
+        who does not know the method or the key. Ciphers have been used for thousands of years to protect military
+        orders, diplomatic messages, trade secrets, and personal notes. This page is an
+        <strong>informational guide</strong> &mdash; it explains the major families of ciphers, how they work, and
+        how they relate to one another. It is <em>not</em> a cipher tool. To encode or decode text yourself, visit
+        our <a href="/pipes/rot13" class="underline">ROT13 tool</a> or the full <a href="/" class="underline">cipher
+        pipeline</a>.
+      </p>
+
+      <!-- What is a cipher -->
+      <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+        What Is a Cipher?
+      </h2>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        At its core, a cipher takes readable input (called <strong>plaintext</strong>) and converts it into obscured
+        output (called <strong>ciphertext</strong>) using a fixed procedure called an <strong>algorithm</strong>.
+        Many ciphers also use a <strong>key</strong> &mdash; a piece of secret information that controls exactly how
+        the transformation is performed. To recover the original message, the recipient applies the reverse process,
+        known as <strong>decryption</strong> (or decoding).
+      </p>
+      <div class="border border-black bg-white p-4 mb-6 text-center">
+        <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-2">The basic cipher model</p>
+        <svg width="100%" height="140" viewBox="0 0 700 140" role="img" aria-label="Cipher model: plaintext -> encryption (key) -> ciphertext -> decryption (key) -> plaintext">
+          <defs>
+            <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L0,6 L8,3 z" fill="black" />
+            </marker>
+          </defs>
+          <rect x="20" y="40" width="120" height="60" fill="white" stroke="black" stroke-width="1.5" />
+          <text x="80" y="62" text-anchor="middle" font-family="monospace" font-size="11" font-weight="900" fill="black">Plaintext</text>
+          <text x="80" y="80" text-anchor="middle" font-family="monospace" font-size="11" font-weight="900" fill="black">(readable)</text>
+          <rect x="260" y="25" width="180" height="90" fill="#f3f4f6" stroke="black" stroke-width="1.5" />
+          <text x="350" y="55" text-anchor="middle" font-family="Arial Black, Helvetica, sans-serif" font-size="13" font-weight="900" fill="black">Encryption</text>
+          <text x="350" y="78" text-anchor="middle" font-family="monospace" font-size="11" font-weight="900" fill="black">algorithm + key</text>
+          <rect x="560" y="40" width="120" height="60" fill="white" stroke="black" stroke-width="1.5" />
+          <text x="620" y="62" text-anchor="middle" font-family="monospace" font-size="11" font-weight="900" fill="black">Ciphertext</text>
+          <text x="620" y="80" text-anchor="middle" font-family="monospace" font-size="11" font-weight="900" fill="black">(obscured)</text>
+          <line x1="140" y1="70" x2="260" y2="70" stroke="black" stroke-width="1.2" marker-end="url(#arr)" />
+          <line x1="440" y1="70" x2="560" y2="70" stroke="black" stroke-width="1.2" marker-end="url(#arr)" />
+          <text x="200" y="58" text-anchor="middle" font-size="10" fill="black" font-style="italic">encrypt</text>
+          <text x="500" y="58" text-anchor="middle" font-size="10" fill="black" font-style="italic">decrypt</text>
+          <line x1="560" y1="100" x2="20" y2="100" stroke="black" stroke-width="1.2" marker-end="url(#arr)" />
+          <text x="290" y="115" text-anchor="middle" font-size="10" fill="black" font-style="italic">decrypt with matching key</text>
+        </svg>
+        <p class="mt-3 text-xs text-[var(--text-muted)] font-serif leading-relaxed">
+          Encryption turns plaintext into ciphertext; decryption reverses it. Without the correct key or method,
+          recovering the plaintext should be difficult.
+        </p>
+      </div>
+
+      <!-- Two main families -->
+      <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+        Two Main Families: Substitution &amp; Transposition
+      </h2>
+      <table class="w-full text-left border border-black mb-6 text-sm font-serif leading-relaxed">
+        <thead>
+          <tr class="border-b border-black bg-[#f3f4f6]">
+            <th class="border border-black p-2 font-black uppercase">Family</th>
+            <th class="border border-black p-2 font-black uppercase">What it does</th>
+            <th class="border border-black p-2 font-black uppercase">Example ciphers</th>
+          </tr>
+        </thead>
+        <tbody class="text-[var(--text-secondary)]">
+          <tr class="border-b border-black">
+            <td class="border border-black p-2 font-black">Substitution</td>
+            <td class="border border-black p-2">Replaces each letter or symbol with another letter or symbol, keeping the order the same.</td>
+            <td class="border border-black p-2">Caesar, Affine, ROT13, A1Z26, Vigen&egrave;re, Bacon, alphabetical substitution</td>
+          </tr>
+          <tr>
+            <td class="border border-black p-2 font-black">Transposition</td>
+            <td class="border border-black p-2">Keeps the letters the same but rearranges their positions according to a pattern.</td>
+            <td class="border border-black p-2">Rail fence cipher, route cipher, columnar transposition</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+        Some machines, such as the Enigma, combine substitution with moving parts (rotors) so that the same letter
+        encrypts differently each time it appears &mdash; a much stronger approach than a simple fixed substitution.
+      </p>
+
+      <!-- Individual cipher sections -->
+      <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+        The Ciphers in Detail
+      </h2>
+
+      <!-- Caesar -->
+      <h3 class="text-xl font-black tracking-tight text-[var(--text-primary)] mb-2 uppercase mt-6">
+        Caesar Cipher
+      </h3>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        The Caesar cipher is a substitution cipher named after Julius Caesar, who reportedly used it to protect
+        military messages. Each letter in the plaintext is shifted a fixed number of positions down the alphabet.
+        If the shift goes past Z, it wraps around to the beginning.
+      </p>
+      <div class="border border-black mb-6 p-4 font-serif">
+        <div class="border-b border-black bg-[#fcc20f] px-4 py-2 mb-3">
+          <h4 class="text-sm font-black uppercase text-[var(--text-primary)]">Example: shift of 3</h4>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-center mb-4">
+          <div class="border border-black p-2 bg-[#f3f4f6]">
+            <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-1">Plain</p>
+            <p class="font-black text-lg">A B C D E F</p>
+          </div>
+          <div class="border border-black p-2 bg-[#f3f4f6]">
+            <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-1">Cipher</p>
+            <p class="font-black text-lg">D E F G H I</p>
+          </div>
+        </div>
+        <p class="text-sm text-[var(--text-secondary)] font-serif leading-relaxed">
+          So &ldquo;HELLO&rdquo; becomes &ldquo;KHOOR&rdquo; with a shift of 3. ROT13 is simply the Caesar cipher
+          with a fixed shift of 13 &mdash; exactly half of 26, which makes it its own inverse.
+        </p>
+      </div>
+
+      <!-- Affine -->
+      <h3 class="text-xl font-black tracking-tight text-[var(--text-primary)] mb-2 uppercase mt-6">
+        Affine Cipher
+      </h3>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        The Affine cipher is a monoalphabetic substitution cipher that uses a mathematical formula. Each letter is
+        first converted to a number (A&thinsp;=&thinsp;0 through Z&thinsp;=&thinsp;25), then encrypted with:
+      </p>
+      <div class="border border-black bg-white p-4 mb-4 text-center">
+        <p class="text-sm font-bold uppercase text-[var(--text-muted)] mb-2">Encryption formula</p>
+        <p class="text-xl font-black text-[var(--text-primary)]">E(x) &nbsp;=&nbsp; (a &middot; x + b) &nbsp;mod&nbsp; 26</p>
+      </div>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+        The multiplier <em>a</em> must be coprime with 26 (for example, 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25)
+        so that decryption is possible. Decryption uses the modular inverse of <em>a</em>. When <em>a = 1</em>, the
+        Affine cipher becomes the Caesar cipher.
+      </p>
+
+      <!-- ROT13 -->
+      <h3 class="text-xl font-black tracking-tight text-[var(--text-primary)] mb-2 uppercase mt-6">
+        ROT13 (Rotate by 13)
+      </h3>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        ROT13 replaces each Latin letter with the letter 13 positions after it in the alphabet, wrapping from Z back
+        to A. Because 13 is exactly half of 26, applying ROT13 twice returns the original text, so encoding and
+        decoding are identical. It needs no key and preserves case and non-letters. ROT13 became popular on Usenet
+        newsgroups in the 1980s for hiding punchlines and spoilers.
+      </p>
+      <div class="border border-black mb-6 p-4 font-serif">
+        <div class="grid grid-cols-2 gap-4 text-center mb-4">
+          <div class="border border-black p-2 bg-[#f3f4f6]">
+            <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-1">Plain</p>
+            <p class="font-black text-lg">Hello</p>
+          </div>
+          <div class="border border-black p-2 bg-[#f3f4f6]">
+            <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-1">ROT13</p>
+            <p class="font-black text-lg">Uryyb</p>
+          </div>
+        </div>
+        <p class="text-sm text-[var(--text-secondary)] font-serif leading-relaxed">
+          Apply ROT13 again to &ldquo;Uryyb&rdquo; and you get &ldquo;Hello&rdquo; back.
+        </p>
+      </div>
+
+      <!-- A1Z26 -->
+      <h3 class="text-xl font-black tracking-tight text-[var(--text-primary)] mb-2 uppercase mt-6">
+        A1Z26 (Letter-Number Cipher)
+      </h3>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        A1Z26 is a simple substitution cipher where each letter is replaced by its position in the alphabet:
+        A&thinsp;=&thinsp;1, B&thinsp;=&thinsp;2, &hellip;, Z&thinsp;=&thinsp;26. Spaces or other separators are
+        usually inserted between numbers so the result can be decoded unambiguously. It is not secure by itself and
+        is most common in puzzles and geocaching.
+      </p>
+      <div class="border border-black mb-6 p-4 font-serif">
+        <div class="grid grid-cols-2 gap-4 text-center mb-4">
+          <div class="border border-black p-2 bg-[#f3f4f6]">
+            <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-1">Plain</p>
+            <p class="font-black text-lg">CIPHER</p>
+          </div>
+          <div class="border border-black p-2 bg-[#f3f4f6]">
+            <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-1">A1Z26</p>
+            <p class="font-black text-lg">3 9 16 8 5 18</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vigenere -->
+      <h3 class="text-xl font-black tracking-tight text-[var(--text-primary)] mb-2 uppercase mt-6">
+        Vigen&egrave;re Cipher
+      </h3>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        The Vigen&egrave;re cipher is a polyalphabetic substitution cipher. Instead of one fixed shift, it uses a
+        keyword to choose a different shift for each letter. The keyword is repeated to match the length of the
+        plaintext, and each plaintext letter is shifted by the alphabet position of the corresponding keyword letter.
+      </p>
+      <div class="border border-black mb-6 p-4 font-serif">
+        <div class="border-b border-black bg-[#fcc20f] px-4 py-2 mb-3">
+          <h4 class="text-sm font-black uppercase text-[var(--text-primary)]">Worked example</h4>
+        </div>
+        <table class="w-full text-left text-sm border border-black mb-4">
+          <thead>
+            <tr class="border-b border-black bg-[#f3f4f6]">
+              <th class="border border-black p-2 font-black uppercase">Plain</th>
+              <th class="border border-black p-2 font-black uppercase">Key</th>
+              <th class="border border-black p-2 font-black uppercase">Shift</th>
+              <th class="border border-black p-2 font-black uppercase">Cipher</th>
+            </tr>
+          </thead>
+          <tbody class="text-[var(--text-secondary)]">
+            <tr class="border-b border-black">
+              <td class="border border-black p-2 font-black">H</td>
+              <td class="border border-black p-2 font-black">K</td>
+              <td class="border border-black p-2">10</td>
+              <td class="border border-black p-2 font-black">R</td>
+            </tr>
+            <tr class="border-b border-black">
+              <td class="border border-black p-2 font-black">E</td>
+              <td class="border border-black p-2 font-black">E</td>
+              <td class="border border-black p-2">4</td>
+              <td class="border border-black p-2 font-black">I</td>
+            </tr>
+            <tr class="border-b border-black">
+              <td class="border border-black p-2 font-black">L</td>
+              <td class="border border-black p-2 font-black">Y</td>
+              <td class="border border-black p-2">24</td>
+              <td class="border border-black p-2 font-black">J</td>
+            </tr>
+            <tr>
+              <td class="border border-black p-2 font-black">L</td>
+              <td class="border border-black p-2 font-black">K</td>
+              <td class="border border-black p-2">10</td>
+              <td class="border border-black p-2 font-black">V</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-sm text-[var(--text-secondary)] font-serif leading-relaxed">
+          Keyword &ldquo;KEY&rdquo; repeated over &ldquo;HELL&rdquo; gives &ldquo;KEYK&rdquo;, producing ciphertext
+          &ldquo;RIJV&rdquo;. Because different letters use different shifts, simple frequency analysis is harder
+          than with the Caesar cipher.
+        </p>
+      </div>
+
+      <!-- Bacon -->
+      <h3 class="text-xl font-black tracking-tight text-[var(--text-primary)] mb-2 uppercase mt-6">
+        Bacon&rsquo;s Cipher
+      </h3>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        Created by Francis Bacon around 1605, this is a steganographic cipher: it hides a secret message inside an
+        innocent-looking one. Each letter is encoded as a 5-symbol group using two distinct symbols (traditionally A
+        and B, or 0 and 1). The encoded groups can then be concealed by using two different fonts, typefaces, or
+        capitalization patterns in a cover text. Anyone who knows the symbol mapping can decode it immediately.
+      </p>
+      <div class="border border-black mb-6 p-4 font-serif">
+        <div class="grid grid-cols-2 gap-4 text-center mb-4">
+          <div class="border border-black p-2 bg-[#f3f4f6]">
+            <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-1">Letter</p>
+            <p class="font-black text-lg">A</p>
+          </div>
+          <div class="border border-black p-2 bg-[#f3f4f6]">
+            <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-1">Bacon code</p>
+            <p class="font-black text-lg">AAAAA</p>
+          </div>
+          <div class="border border-black p-2 bg-[#f3f4f6]">
+            <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-1">B</p>
+            <p class="font-black text-lg">B</p>
+          </div>
+          <div class="border border-black p-2 bg-[#f3f4f6]">
+            <p class="text-xs font-bold uppercase text-[var(--text-muted)] mb-1">Bacon code</p>
+            <p class="font-black text-lg">AAAAB</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alphabetical substitution -->
+      <h3 class="text-xl font-black tracking-tight text-[var(--text-primary)] mb-2 uppercase mt-6">
+        Alphabetical Substitution (General)
+      </h3>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        A general alphabetical substitution cipher replaces each letter of the alphabet with a different letter or
+        symbol according to a fixed keyed alphabet. Unlike the Caesar cipher, the shift is not uniform &mdash; each
+        plaintext letter can map to any ciphertext letter, as long as the mapping is one-to-one. There are 26!
+        (about 4 &times; 10<sup>26</sup>) possible keys, which makes brute force impractical, but the cipher is still
+        vulnerable to frequency analysis because common letters (like E in English) appear often in the ciphertext.
+      </p>
+
+      <!-- Rail fence -->
+      <h3 class="text-xl font-black tracking-tight text-[var(--text-primary)] mb-2 uppercase mt-6">
+        Rail Fence Cipher
+      </h3>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        The rail fence cipher is a transposition cipher. The plaintext is written in a zigzag pattern down and up a
+        number of &ldquo;rails,&rdquo; and the ciphertext is read off row by row. Because no letters are changed,
+        only rearranged, it is easy to spot by looking at letter frequencies &mdash; they match the original language.
+      </p>
+      <div class="border border-black mb-6 p-4 font-serif">
+        <div class="border-b border-black bg-[#fcc20f] px-4 py-2 mb-3">
+          <h4 class="text-sm font-black uppercase text-[var(--text-primary)]">Example: 3 rails, plaintext &ldquo;HELLO WORLD&rdquo;</h4>
+        </div>
+        <svg width="100%" height="170" viewBox="0 0 700 170" role="img" aria-label="Rail fence zigzag pattern">
+          <defs>
+            <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L0,8 L7,4 z" fill="black" />
+            </marker>
+          </defs>
+          <text x="20" y="22" font-family="monospace" font-size="12" font-weight="900" fill="black">Rail 1</text>
+          <text x="20" y="88" font-family="monospace" font-size="12" font-weight="900" fill="black">Rail 2</text>
+          <text x="20" y="154" font-family="monospace" font-size="12" font-weight="900" fill="black">Rail 3</text>
+          <!-- zigzag path for HELLO -->
+          <polyline points="100,30 220,90 340,150 460,90 580,30" fill="none" stroke="black" stroke-width="2" marker-end="url(#arr2)" />
+          <!-- letters on rails -->
+          <text x="100" y="36" font-family="Arial Black, Helvetica, sans-serif" font-size="16" font-weight="900" fill="#e91d2a">H</text>
+          <text x="220" y="96" font-family="Arial Black, Helvetica, sans-serif" font-size="16" font-weight="900" fill="#e91d2a">E</text>
+          <text x="340" y="156" font-family="Arial Black, Helvetica, sans-serif" font-size="16" font-weight="900" fill="#e91d2a">L</text>
+          <text x="460" y="96" font-family="Arial Black, Helvetica, sans-serif" font-size="16" font-weight="900" fill="#e91d2a">L</text>
+          <text x="580" y="36" font-family="Arial Black, Helvetica, sans-serif" font-size="16" font-weight="900" fill="#e91d2a">O</text>
+        </svg>
+        <p class="mt-3 text-xs text-[var(--text-muted)] font-serif leading-relaxed text-center">
+          Plaintext &ldquo;HELLO&rdquo; is written in a zigzag across 3 rails, then read row by row.
+          Rail 1: H O &middot; Rail 2: E L &middot; Rail 3: L &middot; Ciphertext: &ldquo;HOELL&rdquo;.
+        </p>
+      </div>
+
+      <!-- Enigma -->
+      <h3 class="text-xl font-black tracking-tight text-[var(--text-primary)] mb-2 uppercase mt-6">
+        Enigma Machine
+      </h3>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        The Enigma machine was an electro-mechanical rotor cipher device used extensively during World War II. Each
+        keypress sent current through a plugboard, a set of rotating wired wheels (rotors), and a reflector, then back
+        out to light a lamp. Because the rotors stepped with every keypress, the substitution changed constantly &mdash;
+        the same plaintext letter could encrypt to different ciphertext letters. The reflector ensured that encryption
+        and decryption used the same machine settings. Enigma was broken by Polish and Allied cryptanalysts, including
+        work at Bletchley Park.
+      </p>
+      <div class="border border-black mb-6 p-4 bg-[#d77a7a]">
+        <h4 class="text-sm font-black uppercase text-[var(--text-primary)] mb-2">Key components</h4>
+        <ul class="list-disc list-inside text-sm text-[var(--text-secondary)] font-serif space-y-1">
+          <li><strong>Plugboard:</strong> swapped pairs of letters before and after the rotors.</li>
+          <li><strong>Rotors:</strong> wired wheels that stepped with each keypress, changing the substitution.</li>
+          <li><strong>Reflector:</strong> sent current back through the rotors by a different path.</li>
+          <li><strong>Lampboard:</strong> lit the ciphertext letter for each keypress.</li>
+        </ul>
+      </div>
+
+      <!-- Comparison chart -->
+      <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+        Cipher Comparison at a Glance
+      </h2>
+      <table class="w-full text-left border border-black mb-6 text-sm font-serif leading-relaxed">
+        <thead>
+          <tr class="border-b border-black bg-[#f3f4f6]">
+            <th class="border border-black p-2 font-black uppercase">Cipher</th>
+            <th class="border border-black p-2 font-black uppercase">Family</th>
+            <th class="border border-black p-2 font-black uppercase">Key required?</th>
+            <th class="border border-black p-2 font-black uppercase">Best known for</th>
+          </tr>
+        </thead>
+        <tbody class="text-[var(--text-secondary)]">
+          <tr class="border-b border-black">
+            <td class="border border-black p-2 font-black">Caesar</td>
+            <td class="border border-black p-2">Substitution</td>
+            <td class="border border-black p-2">Shift amount</td>
+            <td class="border border-black p-2">Intro to substitution ciphers</td>
+          </tr>
+          <tr class="border-b border-black">
+            <td class="border border-black p-2 font-black">Affine</td>
+            <td class="border border-black p-2">Substitution</td>
+            <td class="border border-black p-2">Multiplier a, shift b</td>
+            <td class="border border-black p-2">Modular arithmetic</td>
+          </tr>
+          <tr class="border-b border-black">
+            <td class="border border-black p-2 font-black">ROT13</td>
+            <td class="border border-black p-2">Substitution</td>
+            <td class="border border-black p-2">None (fixed 13)</td>
+            <td class="border border-black p-2">Spoilers, puzzles</td>
+          </tr>
+          <tr class="border-b border-black">
+            <td class="border border-black p-2 font-black">A1Z26</td>
+            <td class="border border-black p-2">Substitution</td>
+            <td class="border border-black p-2">None</td>
+            <td class="border border-black p-2">Puzzles, geocaching</td>
+          </tr>
+          <tr class="border-b border-black">
+            <td class="border border-black p-2 font-black">Vigen&egrave;re</td>
+            <td class="border border-black p-2">Polyalphabetic</td>
+            <td class="border border-black p-2">Keyword</td>
+            <td class="border border-black p-2">Resists simple frequency analysis</td>
+          </tr>
+          <tr class="border-b border-black">
+            <td class="border border-black p-2 font-black">Bacon</td>
+            <td class="border border-black p-2">Steganographic</td>
+            <td class="border border-black p-2">Symbol mapping</td>
+            <td class="border border-black p-2">Hidden messages in cover text</td>
+          </tr>
+          <tr class="border-b border-black">
+            <td class="border border-black p-2 font-black">Alphabetical substitution</td>
+            <td class="border border-black p-2">Substitution</td>
+            <td class="border border-black p-2">Keyed alphabet</td>
+            <td class="border border-black p-2">General monoalphabetic cipher</td>
+          </tr>
+          <tr class="border-b border-black">
+            <td class="border border-black p-2 font-black">Rail fence</td>
+            <td class="border border-black p-2">Transposition</td>
+            <td class="border border-black p-2">Number of rails</td>
+            <td class="border border-black p-2">Rearranging letter order</td>
+          </tr>
+          <tr>
+            <td class="border border-black p-2 font-black">Enigma</td>
+            <td class="border border-black p-2">Rotor machine</td>
+            <td class="border border-black p-2">Rotor and plugboard settings</td>
+            <td class="border border-black p-2">World War II military cipher</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Security -->
+      <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+        Security &amp; Limitations
+      </h2>
+      <div class="border border-black bg-[#d77a7a] p-4 mb-6">
+        <h3 class="text-sm font-black uppercase text-[var(--text-primary)] mb-2">Classical ciphers are not secure</h3>
+        <p class="text-sm text-[var(--text-secondary)] font-serif leading-relaxed">
+          The ciphers described here are historical and educational. Most can be broken by hand or with a computer
+          in seconds using frequency analysis, known-plaintext attacks, or brute force. They are suitable for
+          puzzles, spoiler obfuscation, and learning cryptography &mdash; never for protecting passwords, financial
+          data, or private communications.
+        </p>
+      </div>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+        Modern encryption (such as AES) relies on thoroughly vetted algorithms, large key spaces, and proper key
+        management. If you need real security, use established, peer-reviewed tools rather than classical ciphers.
+      </p>
+
+      <!-- FAQ -->
+      <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+        Frequently Asked Questions
+      </h2>
+      <div class="space-y-3 mb-6">
+        <div class="border border-black bg-[var(--bg-card)] p-4">
+          <h4 class="text-sm font-black uppercase text-[var(--text-primary)] mb-1">What is the difference between a code and a cipher?</h4>
+          <p class="text-sm text-[var(--text-secondary)] font-serif leading-relaxed">
+            A cipher works on individual letters or bits, transforming them according to an algorithm. A code works
+            on whole words or phrases, replacing them with codewords from a codebook.
+          </p>
+        </div>
+        <div class="border border-black bg-[var(--bg-card)] p-4">
+          <h4 class="text-sm font-black uppercase text-[var(--text-primary)] mb-1">Which cipher is easiest to break?</h4>
+          <p class="text-sm text-[var(--text-secondary)] font-serif leading-relaxed">
+            Simple substitution ciphers such as Caesar and ROT13 are among the easiest, since they use a fixed or
+            public mapping with no secret key.
+          </p>
+        </div>
+        <div class="border border-black bg-[var(--bg-card)] p-4">
+          <h4 class="text-sm font-black uppercase text-[var(--text-primary)] mb-1">Is Vigen&egrave;re unbreakable?</h4>
+          <p class="text-sm text-[var(--text-secondary)] font-serif leading-relaxed">
+            No. Although it resisted attack for centuries, the Vigen&egrave;re cipher can be broken using the Kasiski
+            examination or the index of coincidence once the key length is estimated.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="border border-black bg-[#fcc20f] p-6">
+        <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-2 uppercase">Explore the Cipher Tools</h2>
+        <p class="text-lg text-[var(--text-secondary)] font-serif mb-4">
+          Try encoding and decoding with ROT13, Enigma, Affine, Bifid, Bacon, and RC4 &mdash; all running
+          client-side in your browser.
+        </p>
+        <a
+          href="/"
+          class="inline-block border border-black bg-black px-4 py-2 font-black text-white tracking-wide uppercase hover:bg-transparent hover:text-black transition-colors"
+        >
+          Open cipher pipeline &rarr;
+        </a>
+      </div>
+
+      <div class="border-t border-black mt-8 pt-6 text-xs text-[var(--text-muted)]">
+        <p class="text-[var(--text-secondary)] font-serif leading-relaxed">
+          rot-13.com &mdash; Free online cipher encoding and decoding. All tools run 100% client-side in your browser.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

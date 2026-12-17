@@ -74,7 +74,7 @@ const siteName = 'ROT 13 — rot-13.com';
     <div class="min-h-screen border-[6px] border-black dark:border-neutral-800">
       <!-- Top Catalog Banner -->
       <header class="flex flex-wrap items-center justify-between gap-3 bg-black px-4 py-3 text-white">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 shrink-0">
           <a
             href="/"
             class="inline-flex items-center gap-2 font-black tracking-tight text-white no-underline hover:opacity-90"
@@ -89,17 +89,39 @@ const siteName = 'ROT 13 — rot-13.com';
           </span>
         </div>
 
-        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-3 text-xs font-bold">
-          <a href="/pipes/rot13" class="text-neutral-200 hover:text-white">ROT13</a>
-          <a href="/pipes/enigma-machine" class="text-neutral-200 hover:text-white">Enigma</a>
-          <a href="/pipes/affine-cipher" class="text-neutral-200 hover:text-white">Affine</a>
-          <a href="/pipes/bifid-cipher" class="text-neutral-200 hover:text-white">Bifid</a>
-          <a href="/pipes/bacon-cipher" class="text-neutral-200 hover:text-white">Bacon</a>
-          <a href="/pipes/rc4" class="text-neutral-200 hover:text-white">RC4</a>
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center justify-center gap-1 text-xs font-bold relative flex-1 max-w-[520px]">
+          <details class="group relative">
+            <summary class="relative bg-black px-2.5 py-1 text-neutral-200 hover:text-white outline-none cursor-default list-none whitespace-nowrap">
+              Tools <span class="inline-block ml-1 text-[10px]">▼</span>
+            </summary>
+            <div class="absolute left-0 mt-1 bg-black border border-black text-xs font-bold z-50 min-w-[150px] overflow-hidden">
+              <a href="/pipes/rot13" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">ROT13</a>
+              <a href="/pipes/enigma-machine" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Enigma Machine</a>
+              <a href="/pipes/affine-cipher" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Affine Cipher</a>
+              <a href="/pipes/bifid-cipher" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Bifid Cipher</a>
+              <a href="/pipes/bacon-cipher" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Bacon Cipher</a>
+              <a href="/pipes/rc4" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">RC4</a>
+            </div>
+          </details>
+          <details class="group relative">
+            <summary class="relative bg-black px-2.5 py-1 text-neutral-200 hover:text-white outline-none cursor-default list-none whitespace-nowrap">
+              Information <span class="inline-block ml-1 text-[10px]">▼</span>
+            </summary>
+            <div class="absolute left-0 mt-1 bg-black border border-black text-xs font-bold z-50 min-w-[150px] overflow-hidden">
+              <a href="/ciphers" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Ciphers Guide</a>
+              <a href="/polybius-square" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Polybius Square Ciphers</a>
+              <a href="/encoding" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Encoding Schemes</a>
+              <a href="/cryptography" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Cryptography Guide</a>
+              <a href="/about" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">About Us</a>
+            </div>
+          </details>
+        </nav>
+
+        <div class="flex items-center shrink-0">
           <span class="hidden border border-black bg-[#fcc20f] px-2 py-0.5 text-[11px] font-black text-black md:inline">
             100% CLIENT-SIDE
           </span>
-        </nav>
+        </div>
       </header>
 
       <main>
