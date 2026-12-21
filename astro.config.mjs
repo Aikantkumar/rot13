@@ -7,6 +7,13 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://rot-13.com',
   integrations: [react()],
+  i18n: {
+    locales: ['en', 'es', 'ja', 'zh', 'fr', 'de', 'pt', 'ko', 'it'],
+    defaultLocale: 'en',
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },

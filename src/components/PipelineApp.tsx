@@ -25,6 +25,9 @@ import {
   type SerializedPipeState,
 } from '../store/pipeSerializer';
 import type { PresetBrickConfig } from '../store/presets';
+import { getLocalizedCategory, getLocalizedEncoderMeta } from '../i18n/encoders';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
 import { ConnectorLayer, type ConnectorEdge } from './ConnectorLayer';
 import { EncoderNode } from './EncoderNode';
 import { InsertMenu } from './InsertMenu';
@@ -36,6 +39,7 @@ export interface PipelineAppProps {
   initialOutputFormat?: ViewerFormat;
   initialBricks: PresetBrickConfig[];
   directionOverride?: BrickDirection;
+  lang?: Lang;
 }
 
 let idCounter = 1;
@@ -68,7 +72,9 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
   initialOutputFormat = 'text',
   initialBricks,
   directionOverride,
+  lang = 'en',
 }) => {
+  const t = useTranslations(lang);
   const [inputFormat, setInputFormat] = useState<ViewerFormat>('text');
   const [outputFormat, setOutputFormat] = useState<ViewerFormat>(initialOutputFormat);
   const [encoders, setEncoders] = useState<Encoder[]>(() =>
@@ -319,9 +325,9 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
     const fullUrl = window.location.href;
     try {
       await navigator.clipboard.writeText(fullUrl);
-      showToast('Share link copied to clipboard');
+      showToast(t('pipe.shareCopied'));
     } catch {
-      showToast('Share link updated in address bar');
+      showToast(t('pipe.shareUpdated'));
     }
   };
 
@@ -335,15 +341,15 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
     setEncoders(buildEncodersFromPreset(initialBricks, directionOverride));
     setInputText(initialInput);
     setLastEditedSide('input');
-    showToast('Pipe reset to default');
+    showToast(t('pipe.resetDone'));
   };
 
   const handleCopy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      showToast('Copied to clipboard');
+      showToast(t('pipe.copied'));
     } catch {
-      showToast('Unable to access clipboard');
+      showToast(t('pipe.copyError'));
     }
   };
 
@@ -408,7 +414,7 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             <PanelLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Tools</span>
+            <span>{t('pipe.tools')}</span>
           </button>
 
           <button
@@ -418,7 +424,7 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
             className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-card)] bg-[var(--bg-page)] px-3 py-1.5 text-xs text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Search ciphers…</span>
+            <span>{t('pipe.searchCiphers')}</span>
             <kbd className="hidden rounded border border-[var(--border-card)] bg-[var(--bg-card)] px-1.5 py-0.5 font-mono text-[10px] sm:inline">
               Ctrl K
             </kbd>
@@ -429,27 +435,27 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
           <button
             type="button"
             onClick={handleShare}
-            aria-label="Copy shareable pipe link"
+            aria-label={t('pipe.share')}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-card-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Share</span>
+            <span>{t('pipe.share')}</span>
           </button>
 
           <button
             type="button"
             onClick={handleReset}
-            aria-label="Reset pipe to default"
+            aria-label={t('pipe.reset')}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Reset</span>
+            <span>{t('pipe.reset')}</span>
           </button>
 
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={isDark ? t('pipe.lightMode') : t('pipe.darkMode')}
             className="inline-flex items-center justify-center rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] p-1.5 text-[var(--text-primary)] hover:bg-[var(--bg-card-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             {isDark ? (
@@ -465,35 +471,38 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
       <div className="relative flex min-h-[420px]">
         {libraryOpen && (
           <aside
-            aria-label="Encoder library"
+            aria-label={t('pipe.toolLibrary')}
             className="w-64 shrink-0 overflow-y-auto border-r border-[var(--border-card)] bg-[var(--bg-card)] p-3"
           >
             <div className="mb-2 flex items-center gap-1.5 text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              Tool Library
+              {t('pipe.toolLibrary')}
             </div>
             <div className="space-y-4">
               {categoryGroups.map((group) => (
                 <div key={group.category}>
                   <div className="mb-1.5 text-[11px] font-semibold text-[var(--text-muted)]">
-                    {group.category}
+                    {getLocalizedCategory(lang, group.category)}
                   </div>
                   <div className="space-y-1">
-                    {group.encoders.map((enc) => (
-                      <button
-                        key={enc.id}
-                        type="button"
-                        draggable
-                        onDragStart={(e) => {
-                          e.dataTransfer.setData('application/x-rot13-encoder', enc.id);
-                        }}
-                        onClick={() => handleInsertEncoder(enc.id, encoders.length)}
-                        className="flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-left text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-card)] hover:bg-[var(--bg-card-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                      >
-                        <span>{enc.name}</span>
-                        <Plus className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
-                      </button>
-                    ))}
+                    {group.encoders.map((enc) => {
+                      const localEnc = getLocalizedEncoderMeta(lang, enc);
+                      return (
+                        <button
+                          key={enc.id}
+                          type="button"
+                          draggable
+                          onDragStart={(e) => {
+                            e.dataTransfer.setData('application/x-rot13-encoder', enc.id);
+                          }}
+                          onClick={() => handleInsertEncoder(enc.id, encoders.length)}
+                          className="flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-left text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-card)] hover:bg-[var(--bg-card-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                        >
+                          <span>{localEnc.name}</span>
+                          <Plus className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               ))}
@@ -563,6 +572,7 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
               }}
               onHoverChange={setHoveredNodeId}
               registerNodeRef={registerNodeRef}
+              lang={lang}
             />
 
             {encoders.map((enc, index) => (
@@ -588,6 +598,7 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
                 isDragTarget={dragOverIndex === index && dragIndex !== index}
                 onHoverChange={setHoveredNodeId}
                 registerNodeRef={registerNodeRef}
+                lang={lang}
               />
             ))}
 
@@ -622,14 +633,15 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
               }}
               onHoverChange={setHoveredNodeId}
               registerNodeRef={registerNodeRef}
+              lang={lang}
             />
 
             {/* End-of-chain '+' insert button */}
             <button
               type="button"
               onClick={() => setInsertModalIndex(encoders.length)}
-              aria-label="Append encoder to end of chain"
-              title="Append encoder"
+              aria-label={t('pipe.appendEncoder')}
+              title={t('pipe.appendEncoder')}
               className="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-dashed border-[var(--connector-stroke)] bg-[var(--bg-card)] text-[var(--text-secondary)] shadow-xs transition-all hover:scale-105 hover:border-blue-600 hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
@@ -645,6 +657,7 @@ export const PipelineApp: React.FC<PipelineAppProps> = ({
         onSelect={(encoderId) => {
           handleInsertEncoder(encoderId, insertModalIndex ?? encoders.length);
         }}
+        lang={lang}
       />
 
       {/* Toast */}

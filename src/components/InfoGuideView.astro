@@ -1,0 +1,99 @@
+---
+import { INFO_CONTENT, type InfoSlug } from '../i18n/pages/info';
+import type { Lang } from '../i18n/ui';
+import { getLangFromUrl, useTranslatedPath } from '../i18n/utils';
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  slug: InfoSlug;
+  lang?: Lang;
+  ctaHref?: string;
+}
+
+const { slug, lang = getLangFromUrl(Astro.url), ctaHref = '/' } = Astro.props;
+const translatePath = useTranslatedPath(lang);
+const content = INFO_CONTENT[slug][lang];
+const canonicalPath = `/information/${slug}`;
+---
+
+<Layout
+  lang={lang}
+  title={content.metaTitle}
+  description={content.metaDescription}
+  canonicalPath={canonicalPath}
+  keywords={content.metaKeywords}
+>
+  <section class="mx-auto max-w-5xl px-4 py-10 border-t border-black bg-[var(--bg-page)]">
+    <div class="border border-black bg-[var(--bg-card)] p-6 sm:p-10">
+      <div class="border-b border-black bg-[#c0d4a7] px-4 py-3 mb-6">
+        <h1 class="text-3xl font-black tracking-tight text-black sm:text-4xl uppercase">
+          {content.h1}
+        </h1>
+        <p class="mt-2 text-sm text-neutral-800 uppercase tracking-wider font-bold">
+          {content.subtitle}
+        </p>
+      </div>
+
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+        {content.intro}
+      </p>
+
+      {
+        content.sections.map((sec) => (
+          <>
+            <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+              {sec.heading}
+            </h2>
+            {sec.paragraphs.map((p) => (
+              <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+                {p}
+              </p>
+            ))}
+            {sec.callout && (
+              <div class="border border-black mb-6 p-4 font-serif">
+                <div class="border-b border-black bg-[#fcc20f] px-4 py-2 mb-3">
+                  <h4 class="text-sm font-black uppercase text-black">{sec.callout.title}</h4>
+                </div>
+                <p class="text-sm text-[var(--text-secondary)] font-mono">{sec.callout.body}</p>
+              </div>
+            )}
+            {sec.table && (
+              <div class="overflow-x-auto mb-6">
+                <table class="w-full text-left border border-black text-sm font-serif leading-relaxed">
+                  <thead>
+                    <tr class="border-b border-black bg-[#f3f4f6] text-black">
+                      {sec.table.headers.map((h) => (
+                        <th class="border border-black p-2 font-black uppercase">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody class="text-[var(--text-secondary)]">
+                    {sec.table.rows.map((row) => (
+                      <tr class="border-b border-black">
+                        {row.map((cell, idx) => (
+                          <td class={`border border-black p-2 ${idx === 0 ? 'font-black' : ''}`}>
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </>
+        ))
+      }
+
+      <div class="border border-black bg-[#fcc20f] p-4 mt-8 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm font-bold text-black font-serif">{content.ctaText}</p>
+        <a
+          href={translatePath(ctaHref)}
+          class="border border-black bg-black px-3 py-1.5 text-xs font-black text-white uppercase hover:opacity-90"
+        >
+          {content.ctaLinkLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

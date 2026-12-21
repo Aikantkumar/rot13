@@ -1,20 +1,27 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { listEncodersByCategory, type RegisteredEncoder } from '../engine/registry';
+import { getLocalizedCategory, getLocalizedEncoderMeta } from '../i18n/encoders';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
 
 interface InsertMenuProps {
   isOpen: boolean;
   onClose: () => void;
   onSelect: (encoderId: string) => void;
   title?: string;
+  lang?: Lang;
 }
 
 export const InsertMenu: React.FC<InsertMenuProps> = ({
   isOpen,
   onClose,
   onSelect,
-  title = 'Insert Encoder',
+  title,
+  lang = 'en',
 }) => {
+  const t = useTranslations(lang);
+  const dialogTitle = title ?? t('pipe.insertEncoder');
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const groups = useMemo(() => listEncodersByCategory(), []);
@@ -41,16 +48,18 @@ export const InsertMenu: React.FC<InsertMenuProps> = ({
     if (!q) return groups;
     return groups
       .map((g) => ({
-        category: g.category,
-        encoders: g.encoders.filter(
-          (enc) =>
-            enc.name.toLowerCase().includes(q) ||
-            enc.description.toLowerCase().includes(q) ||
-            enc.category.toLowerCase().includes(q),
-        ),
+        category: getLocalizedCategory(lang, g.category),
+        encoders: g.encoders
+          .map((enc) => getLocalizedEncoderMeta(lang, enc))
+          .filter(
+            (enc) =>
+              enc.name.toLowerCase().includes(q) ||
+              enc.description.toLowerCase().includes(q) ||
+              enc.category.toLowerCase().includes(q),
+          ),
       }))
       .filter((g) => g.encoders.length > 0);
-  }, [groups, query]);
+  }, [groups, query, lang]);
 
   if (!isOpen) return null;
 
@@ -59,7 +68,7 @@ export const InsertMenu: React.FC<InsertMenuProps> = ({
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 p-4 pt-20 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
-      aria-label={title}
+      aria-label={dialogTitle}
       onClick={onClose}
     >
       <div
@@ -73,8 +82,8 @@ export const InsertMenu: React.FC<InsertMenuProps> = ({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search ciphers & encoders (e.g. ROT13, Enigma, RC4)…"
-            aria-label="Search ciphers and encoders"
+            placeholder={t('pipe.searchPlaceholder')}
+            aria-label={t('pipe.searchPlaceholder')}
             className="w-full bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
           />
           <button
@@ -90,7 +99,7 @@ export const InsertMenu: React.FC<InsertMenuProps> = ({
         <div className="max-h-96 overflow-y-auto p-2">
           {filtered.length === 0 ? (
             <p className="px-3 py-6 text-center text-sm text-[var(--text-muted)]">
-              No matching encoders found.
+              {t('pipe.noMatches')}
             </p>
           ) : (
             filtered.map((group) => (
@@ -118,7 +127,7 @@ export const InsertMenu: React.FC<InsertMenuProps> = ({
                         </div>
                       </div>
                       <span className="shrink-0 rounded bg-[var(--bg-card-muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">
-                        {enc.invertible ? '2-way' : '1-way'}
+                        {enc.invertible ? t('pipe.twoWay') : t('pipe.oneWay')}
                       </span>
                     </button>
                   ))}

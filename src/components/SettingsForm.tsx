@@ -1,5 +1,7 @@
 import React from 'react';
 import type { BrickSettings, SettingFieldSchema } from '../engine/Brick';
+import { getLocalizedFieldLabel, getLocalizedOptionLabel } from '../i18n/encoders';
+import type { Lang } from '../i18n/ui';
 
 interface SettingsFormProps {
   brickId: string;
@@ -7,6 +9,7 @@ interface SettingsFormProps {
   schema: SettingFieldSchema[];
   settings: BrickSettings;
   onChange: (patch: Partial<BrickSettings>) => void;
+  lang?: Lang;
 }
 
 export const SettingsForm: React.FC<SettingsFormProps> = ({
@@ -15,6 +18,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
   schema,
   settings,
   onChange,
+  lang = 'en',
 }) => {
   const isEnigmaM4 = encoderType === 'enigma-machine' && settings.model === 'M4';
 
@@ -38,20 +42,22 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
       {visibleFields.map((field) => {
         const inputId = `${brickId}-${field.key}`;
         const value = settings[field.key] ?? field.defaultValue;
+        const fieldLabel = getLocalizedFieldLabel(lang, encoderType, field.key, field.label);
 
         if (field.type === 'segmented' && field.options) {
           return (
             <div key={field.key} className="space-y-1">
               <span className="block text-[11px] font-bold tracking-wide text-black/80 uppercase">
-                {field.label}
+                {fieldLabel}
               </span>
               <div
                 className="inline-flex w-full rounded-none border border-black bg-white p-0.5"
                 role="group"
-                aria-label={field.label}
+                aria-label={fieldLabel}
               >
                 {field.options.map((opt) => {
                   const active = String(value) === String(opt.value);
+                  const optLabel = getLocalizedOptionLabel(lang, encoderType, field.key, String(opt.value), opt.label);
                   return (
                     <button
                       key={String(opt.value)}
@@ -77,7 +83,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
                           : 'text-black hover:bg-neutral-100'
                       }`}
                     >
-                      {opt.label}
+                      {optLabel}
                     </button>
                   );
                 })}
@@ -93,7 +99,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
                 htmlFor={inputId}
                 className="block text-[11px] font-bold tracking-wide text-black/80 uppercase"
               >
-                {field.label}
+                {fieldLabel}
               </label>
               <select
                 id={inputId}
@@ -109,7 +115,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
               >
                 {field.options.map((opt) => (
                   <option key={String(opt.value)} value={String(opt.value)}>
-                    {opt.label}
+                    {getLocalizedOptionLabel(lang, encoderType, field.key, String(opt.value), opt.label)}
                   </option>
                 ))}
               </select>
@@ -124,7 +130,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
                 htmlFor={inputId}
                 className="block text-[11px] font-bold tracking-wide text-black/80 uppercase"
               >
-                {field.label}
+                {fieldLabel}
               </label>
               <input
                 id={inputId}
@@ -148,7 +154,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
               className="flex cursor-pointer items-center justify-between gap-2 rounded-none border border-black bg-white px-2.5 py-1.5"
             >
               <span className="text-xs font-bold text-black">
-                {field.label}
+                {fieldLabel}
               </span>
               <input
                 id={inputId}
@@ -167,7 +173,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({
               htmlFor={inputId}
               className="block text-[11px] font-bold tracking-wide text-black/80 uppercase"
             >
-              {field.label}
+              {fieldLabel}
             </label>
             <input
               id={inputId}

@@ -1,0 +1,22 @@
+---
+import ToolPage from '../../../components/ToolPage.astro';
+import { defaultLang, languages, type Lang } from '../../../i18n/ui';
+import { TOOL_PRESETS } from '../../../store/presets';
+
+export function getStaticPaths() {
+  const paths: Array<{ params: { lang: string; slug: string } }> = [];
+  for (const langKey of Object.keys(languages) as Lang[]) {
+    if (langKey === defaultLang) continue;
+    for (const preset of TOOL_PRESETS) {
+      paths.push({ params: { lang: langKey, slug: preset.slug } });
+      paths.push({ params: { lang: langKey, slug: `${preset.slug}-encoder` } });
+      paths.push({ params: { lang: langKey, slug: `${preset.slug}-decoder` } });
+    }
+  }
+  return paths;
+}
+
+const { lang, slug } = Astro.params;
+---
+
+<ToolPage lang={(lang as Lang) ?? 'en'} slug={slug ?? 'rot13'} />

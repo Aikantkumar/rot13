@@ -1,0 +1,65 @@
+---
+import { TERMS_CONTENT } from '../../i18n/pages/legal';
+import type { Lang } from '../../i18n/ui';
+import { getLangFromUrl, getLangStaticPaths, useTranslatedPath } from '../../i18n/utils';
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return getLangStaticPaths();
+}
+
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
+const c = TERMS_CONTENT[lang];
+---
+
+<Layout
+  lang={lang}
+  title={c.metaTitle}
+  description={c.metaDescription}
+  canonicalPath="/terms"
+  keywords={c.metaKeywords}
+>
+  <section class="mx-auto max-w-4xl px-4 py-10 border-t border-black bg-[var(--bg-page)]">
+    <div class="border border-black bg-[var(--bg-card)] p-6 sm:p-10">
+      <div class="border-b border-black bg-[#c0d4a7] px-4 py-3 mb-6">
+        <h1 class="text-3xl font-black tracking-tight text-black sm:text-4xl uppercase">
+          {c.h1}
+        </h1>
+      </div>
+
+      <p class="text-xs text-[var(--text-muted)] uppercase font-bold tracking-wider mb-6">
+        {c.lastUpdated}
+      </p>
+
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+        {c.intro}
+      </p>
+
+      {
+        c.sections.map((sec) => (
+          <>
+            <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+              {sec.heading}
+            </h2>
+            <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+              {sec.body}
+            </p>
+          </>
+        ))
+      }
+
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+        {c.contactPrefix}{' '}
+        <a href={translatePath('/contact')} class="text-[#0000ee] underline hover:opacity-80">
+          {c.contactLinkText}
+        </a>{' '}
+        {c.contactSuffix}
+      </p>
+
+      <div class="border-t border-black mt-8 pt-6 text-xs text-[var(--text-muted)]">
+        <p class="text-[var(--text-secondary)] font-serif leading-relaxed">{c.footerNote}</p>
+      </div>
+    </div>
+  </section>
+</Layout>

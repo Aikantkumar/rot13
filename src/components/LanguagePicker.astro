@@ -1,0 +1,154 @@
+---
+import { languages, type Lang } from '../i18n/ui';
+import { getLangFromUrl, stripLangFromPath, getLocalizedPath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang?: Lang;
+  currentPath?: string;
+}
+
+const { lang = getLangFromUrl(Astro.url), currentPath = Astro.url.pathname } = Astro.props;
+const t = useTranslations(lang);
+const basePath = stripLangFromPath(currentPath);
+
+const dropdownId = 'nav-dropdown-language';
+const triggerId = `${dropdownId}-trigger`;
+const panelId = `${dropdownId}-panel`;
+---
+
+<div data-dropdown={dropdownId} class="relative">
+  <button
+    id={triggerId}
+    type="button"
+    aria-expanded="false"
+    aria-controls={panelId}
+    aria-label={t('nav.language')}
+    class="relative flex items-center gap-1.5 rounded-none border border-neutral-700 bg-black px-2.5 py-1 text-xs font-bold text-neutral-200 whitespace-nowrap outline-none cursor-pointer hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+  >
+    <span class="uppercase">{lang}</span>
+    <span class="hidden sm:inline text-neutral-400">· {languages[lang]}</span>
+    <svg
+      class="chevron shrink-0"
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M3.5 4.5 6 7l2.5-2.5"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+  <div
+    id={panelId}
+    data-panel
+    hidden
+    class="absolute right-0 z-50 mt-1 w-44 bg-black border border-neutral-800 text-xs font-bold text-neutral-200 overflow-hidden rounded-none flex flex-col max-h-[60vh] overflow-y-auto"
+  >
+    <ul class="m-0 p-0 list-none flex flex-col border-t border-neutral-800">
+      {(Object.entries(languages) as Array<[Lang, string]>).map(([code, label]) => {
+        const active = code === lang;
+        const href = getLocalizedPath(basePath, code);
+        return (
+          <li>
+            <a
+              href={href}
+              hreflang={code}
+              lang={code}
+              aria-current={active ? 'page' : undefined}
+              class={[
+                'flex items-center justify-between px-3 py-2 min-h-[38px] border-b border-neutral-800 last:border-b-0',
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
+                active
+                  ? 'bg-[#0a0a0a] border-l-2 border-[#e91d2a] pl-2.5 text-white'
+                  : 'text-neutral-200 hover:text-white hover:bg-neutral-900',
+              ].join(' ')}
+            >
+              <span>{label}</span>
+              <span class="text-[10px] uppercase text-neutral-500">{code}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .chevron {
+    transition: transform 150ms ease;
+  }
+  .chevron.rotate-180 {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chevron {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script define:vars={{ triggerId, panelId, dropdownId }}>
+  (function () {
+    const trigger = document.getElementById(triggerId);
+    const panel = document.getElementById(panelId);
+    if (!trigger || !panel) return;
+
+    const links = Array.from(panel.querySelectorAll('a'));
+    const chevron = trigger.querySelector('.chevron');
+    let expanded = false;
+
+    function setExpanded(open) {
+      expanded = open;
+      trigger.setAttribute('aria-expanded', String(open));
+      if (chevron) chevron.classList.toggle('rotate-180', open);
+      panel.hidden = !open;
+      if (open) {
+        const first = links[0];
+        if (first) first.focus();
+        window.dispatchEvent(
+          new CustomEvent('nav-dropdown:open', {
+            detail: { id: dropdownId },
+            bubbles: true,
+          }),
+        );
+      }
+    }
+
+    function close() {
+      if (!expanded) return;
+      setExpanded(false);
+      trigger.focus();
+    }
+
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (expanded) close();
+      else setExpanded(true);
+    });
+
+    window.addEventListener('nav-dropdown:open', (event) => {
+      if (event.detail && event.detail.id !== dropdownId) close();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (expanded && !trigger.contains(event.target) && !panel.contains(event.target)) {
+        close();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && expanded) {
+        event.preventDefault();
+        close();
+      }
+    });
+  })();
+</script>

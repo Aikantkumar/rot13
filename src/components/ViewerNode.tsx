@@ -2,6 +2,8 @@ import React from 'react';
 import { Clipboard, Copy, Trash2 } from 'lucide-react';
 import type { BrickRunState } from '../engine/Pipe';
 import type { ViewerFormat } from '../engine/Viewer';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
 
 interface ViewerNodeProps {
   role: 'input' | 'output';
@@ -19,15 +21,8 @@ interface ViewerNodeProps {
   onClear?: () => void;
   onHoverChange: (nodeId: string | null) => void;
   registerNodeRef: (nodeId: string, el: HTMLDivElement | null) => void;
+  lang?: Lang;
 }
-
-const FORMAT_OPTIONS: Array<{ label: string; value: ViewerFormat }> = [
-  { label: 'Text', value: 'text' },
-  { label: 'Hex', value: 'hex' },
-  { label: 'Base64', value: 'base64' },
-  { label: 'Binary', value: 'binary' },
-  { label: 'Decimal', value: 'decimal' },
-];
 
 export const ViewerNode: React.FC<ViewerNodeProps> = ({
   role,
@@ -45,9 +40,19 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
   onClear,
   onHoverChange,
   registerNodeRef,
+  lang = 'en',
 }) => {
+  const t = useTranslations(lang);
+  const FORMAT_OPTIONS: Array<{ label: string; value: ViewerFormat }> = [
+    { label: t('viewer.format.text'), value: 'text' },
+    { label: t('viewer.format.hex'), value: 'hex' },
+    { label: t('viewer.format.base64'), value: 'base64' },
+    { label: t('viewer.format.binary'), value: 'binary' },
+    { label: t('viewer.format.decimal'), value: 'decimal' },
+  ];
   const isInput = role === 'input';
-  const title = isInput ? 'Input' : 'Output';
+  const title = isInput ? t('viewer.input') : t('viewer.output');
+  const formatLabel = FORMAT_OPTIONS.find((f) => f.value === format)?.label ?? format;
   const textareaId = `${nodeId}-textarea`;
   const formatId = `${nodeId}-format`;
 
@@ -105,7 +110,7 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
           </span>
           {readOnly && (
             <span className="border border-black bg-[#fcc20f] px-1.5 py-0.5 text-[10px] font-bold text-black uppercase">
-              Read-only
+              {t('viewer.readOnly')}
             </span>
           )}
         </div>
@@ -137,10 +142,10 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
           onChange={(e) => onChangeValue(e.target.value)}
           placeholder={
             isInput
-              ? `Enter ${format} to transform…`
+              ? t('viewer.inputPlaceholder').replace('{format}', formatLabel)
               : readOnly
-                ? 'Output (pipe is non-invertible)'
-                : `Output (${format}) — edit to reverse-propagate`
+                ? t('viewer.outputReadOnlyPlaceholder')
+                : t('viewer.outputPlaceholder').replace('{format}', formatLabel)
           }
           rows={6}
           spellCheck={false}
@@ -160,36 +165,36 @@ export const ViewerNode: React.FC<ViewerNodeProps> = ({
 
         {state.status === 'waiting' && (
           <div className="rounded-none border border-black bg-[#fcc20f] px-2.5 py-1.5 text-xs font-bold text-black">
-            Waiting for valid input
+            {t('viewer.waiting')}
           </div>
         )}
 
         {/* Footer controls */}
         <div className="flex items-center justify-between gap-2 pt-0.5">
           <span className="font-mono text-[11px] font-bold text-black/80">
-            {charCount} ch · {byteCount} B
+            {charCount} {t('viewer.ch')} · {byteCount} {t('viewer.B')}
           </span>
 
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => onCopy(value)}
-              aria-label={`Copy ${title.toLowerCase()}`}
+              aria-label={`${t('viewer.copy')} ${title.toLowerCase()}`}
               className="inline-flex items-center gap-1 rounded-none border border-black bg-white px-2 py-1 text-[11px] font-bold text-black hover:bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
             >
               <Copy className="h-3 w-3" aria-hidden="true" />
-              Copy
+              {t('viewer.copy')}
             </button>
 
             {!readOnly && onPaste && (
               <button
                 type="button"
                 onClick={handlePasteClick}
-                aria-label={`Paste into ${title.toLowerCase()}`}
+                aria-label={`${t('viewer.paste')} ${title.toLowerCase()}`}
                 className="inline-flex items-center gap-1 rounded-none border border-black bg-white px-2 py-1 text-[11px] font-bold text-black hover:bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
               >
                 <Clipboard className="h-3 w-3" aria-hidden="true" />
-                Paste
+                {t('viewer.paste')}
               </button>
             )}
 

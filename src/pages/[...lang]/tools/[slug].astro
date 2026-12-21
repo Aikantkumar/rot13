@@ -1,0 +1,184 @@
+---
+import { PipelineApp } from '../../../components/PipelineApp';
+import { TOOL_DEEP_DIVES } from '../../../i18n/pages/tools';
+import { getLocalizedPresetBySlug } from '../../../i18n/presets';
+import { defaultLang, languages, showDefaultLang, type Lang } from '../../../i18n/ui';
+import { getLangFromUrl, useTranslatedPath, useTranslations } from '../../../i18n/utils';
+import Layout from '../../../layouts/Layout.astro';
+import { TOOL_PRESETS } from '../../../store/presets';
+
+export function getStaticPaths() {
+  const paths: Array<{ params: { lang: string | undefined; slug: string } }> = [];
+  for (const langKey of Object.keys(languages) as Lang[]) {
+    const langParam = langKey === defaultLang && !showDefaultLang ? undefined : langKey;
+    for (const preset of TOOL_PRESETS) {
+      paths.push({ params: { lang: langParam, slug: preset.slug } });
+      paths.push({ params: { lang: langParam, slug: `${preset.slug}-encoder` } });
+      paths.push({ params: { lang: langParam, slug: `${preset.slug}-decoder` } });
+    }
+  }
+  return paths;
+}
+
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const { slug } = Astro.params;
+const resolved = getLocalizedPresetBySlug(slug ?? 'rot13', lang);
+if (!resolved) {
+  return Astro.redirect(translatePath('/'));
+}
+
+const { preset, directionOverride, routeSlug } = resolved;
+const modeSuffix =
+  directionOverride === 'encode'
+    ? ` ${t('tool.encoder')}`
+    : directionOverride === 'decode'
+      ? ` ${t('tool.decoder')}`
+      : '';
+const pageTitle = directionOverride
+  ? `${preset.name}${modeSuffix} | ROT 13`
+  : preset.title;
+const pageH1 = `${preset.h1}${modeSuffix}`;
+const deepDive = TOOL_DEEP_DIVES[preset.slug]?.[lang];
+---
+
+<Layout
+  lang={lang}
+  title={pageTitle}
+  description={preset.metaDescription}
+  keywords={preset.keywords}
+  canonicalPath={`/tools/${routeSlug}`}
+>
+  <section class="border-b border-[var(--border-card)] bg-[var(--bg-card)] px-4 py-5">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="mb-1 flex items-center gap-2 text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+          <a href={translatePath('/')} class="hover:underline">{t('tool.allTools')}</a>
+          <span>/</span>
+          <span>{preset.category}</span>
+        </div>
+        <h1 class="text-2xl font-black tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          {pageH1}
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <a
+          href={translatePath(`/tools/${preset.slug}-encoder`)}
+          class={`border border-black px-2.5 py-1 dark:border-neutral-600 ${
+            directionOverride === 'encode'
+              ? 'bg-black text-white dark:bg-white dark:text-black'
+              : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+          }`}
+        >
+          {t('tool.encoder')}
+        </a>
+        <a
+          href={translatePath(`/tools/${preset.slug}-decoder`)}
+          class={`border border-black px-2.5 py-1 dark:border-neutral-600 ${
+            directionOverride === 'decode'
+              ? 'bg-black text-white dark:bg-white dark:text-black'
+              : 'bg-[var(--bg-card)] text-[var(--text-primary)]'
+          }`}
+        >
+          {t('tool.decoder')}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PipelineApp
+    client:load
+    presetSlug={routeSlug}
+    initialInput={preset.defaultInput}
+    initialOutputFormat={preset.defaultOutputFormat}
+    initialBricks={preset.bricks}
+    directionOverride={directionOverride}
+    lang={lang}
+  />
+
+  <section class="mx-auto max-w-5xl space-y-6 px-4 py-10">
+    <!-- Worked Example -->
+    <div class="border border-black bg-[var(--bg-card)] dark:border-neutral-700">
+      <div class="border-b border-black bg-[var(--bg-card-muted)] px-4 py-2 text-xs font-black tracking-wider uppercase dark:border-neutral-700">
+        {t('tool.workedExample')} · {preset.workedExample.settingsNote}
+      </div>
+      <div class="grid gap-4 p-4 sm:grid-cols-2">
+        <div>
+          <div class="mb-1 text-[11px] font-bold text-[var(--text-muted)] uppercase">
+            {t('viewer.input')}
+          </div>
+          <pre class="overflow-x-auto rounded border border-[var(--border-card)] bg-[var(--bg-page)] p-2.5 font-mono text-xs text-[var(--text-primary)]">{preset.workedExample.input}</pre>
+        </div>
+        <div>
+          <div class="mb-1 text-[11px] font-bold text-[var(--text-muted)] uppercase">
+            {t('viewer.output')}
+          </div>
+          <pre class="overflow-x-auto rounded border border-[var(--border-card)] bg-[var(--bg-page)] p-2.5 font-mono text-xs text-[var(--text-primary)]">{preset.workedExample.output}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explainer Grid -->
+    <div class="grid gap-4 sm:grid-cols-2">
+      <article class="border border-[var(--border-card)] bg-[var(--bg-card)] p-4">
+        <h2 class="mb-1.5 text-sm font-black uppercase">{t('tool.whatItIs')}</h2>
+        <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+          {preset.explainer.whatItIs}
+        </p>
+      </article>
+
+      <article class="border border-[var(--border-card)] bg-[var(--bg-card)] p-4">
+        <h2 class="mb-1.5 text-sm font-black uppercase">{t('tool.history')}</h2>
+        <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+          {preset.explainer.history}
+        </p>
+      </article>
+
+      <article class="border border-[var(--border-card)] bg-[var(--bg-card)] p-4">
+        <h2 class="mb-1.5 text-sm font-black uppercase">{t('tool.howItWorks')}</h2>
+        <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+          {preset.explainer.howItWorks}
+        </p>
+      </article>
+
+      <article class="border border-amber-500/40 bg-amber-500/10 p-4">
+        <h2 class="mb-1.5 text-sm font-black uppercase text-amber-900 dark:text-amber-300">
+          {t('tool.securityNote')}
+        </h2>
+        <p class="text-sm leading-relaxed text-amber-950 dark:text-amber-200">
+          {preset.explainer.securityNote}
+        </p>
+      </article>
+    </div>
+
+    {
+      deepDive && (
+        <div class="border border-black bg-[var(--bg-card)] p-6 sm:p-8 space-y-4">
+          <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] uppercase">
+            {deepDive.heading}
+          </h2>
+          {deepDive.paragraphs.map((p) => (
+            <p class="text-base leading-relaxed text-[var(--text-secondary)] font-serif">{p}</p>
+          ))}
+          {deepDive.faq && (
+            <div class="grid gap-3 pt-2 sm:grid-cols-2">
+              {deepDive.faq.map((item) => (
+                <div class="border border-black bg-[var(--bg-page)] p-3.5">
+                  <h3 class="text-xs font-black uppercase text-[var(--text-primary)] mb-1">
+                    {item.q}
+                  </h3>
+                  <p class="text-xs text-[var(--text-secondary)] font-serif leading-relaxed">
+                    {item.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )
+    }
+  </section>
+</Layout>

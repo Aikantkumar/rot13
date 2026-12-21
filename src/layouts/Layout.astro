@@ -1,7 +1,16 @@
 ---
 import '../styles/global.css';
+import LanguagePicker from '../components/LanguagePicker.astro';
 import NavDropdown from '../components/NavDropdown.astro';
-import { TOOL_PRESETS } from '../store/presets';
+import { getLocalizedPresets } from '../i18n/presets';
+import { ogLocales, type Lang } from '../i18n/ui';
+import {
+  getAlternateLinks,
+  getLangFromUrl,
+  stripLangFromPath,
+  useTranslatedPath,
+  useTranslations,
+} from '../i18n/utils';
 
 interface Props {
   title: string;
@@ -10,7 +19,12 @@ interface Props {
   canonicalPath?: string;
   ogImage?: string;
   jsonLd?: Record<string, unknown>;
+  lang?: Lang;
 }
+
+const detectedLang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(detectedLang);
+const translatePath = useTranslatedPath(detectedLang);
 
 const {
   title,
@@ -18,69 +32,77 @@ const {
   keywords = 'rot, rot 13, rot 13 encode, rot 13 decode, rot13 encoder, rot13 decoder, caesar cipher encode decode, enigma machine encode decode, affine cipher encode decode, bifid cipher encode decode, bacon cipher encode decode, rc4 stream cipher, cipher, encoding, decoding, online cipher tool',
   canonicalPath = '/',
   ogImage = '/og-image.svg',
-  jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'ROT 13',
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any (Web Browser)',
-    url: `https://rot-13.com${canonicalPath}`,
-    image: `https://rot-13.com${ogImage}`,
-    description,
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-  },
 } = Astro.props;
 
+const localizedCanonicalPath = translatePath(canonicalPath);
+const canonicalUrl = `https://rot-13.com${localizedCanonicalPath}`;
+const ogImageUrl = `https://rot-13.com${ogImage}`;
+const siteName = 'ROT 13 — rot-13.com';
+
+const jsonLd = Astro.props.jsonLd ?? {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'ROT 13',
+  inLanguage: detectedLang,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (Web Browser)',
+  url: canonicalUrl,
+  image: ogImageUrl,
+  description,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+
 const currentPath = Astro.url.pathname;
+const strippedCurrentPath = stripLangFromPath(currentPath);
 
-const isToolsActive = currentPath.startsWith('/tools/');
-const isInformationActive = currentPath.startsWith('/information/');
+const isToolsActive = strippedCurrentPath.startsWith('/tools/');
+const isInformationActive = strippedCurrentPath.startsWith('/information/');
 
-const toolItems = TOOL_PRESETS.map((tool) => ({
+const localizedPresets = getLocalizedPresets(detectedLang);
+const toolItems = localizedPresets.map((tool) => ({
   label: tool.name,
-  href: `/tools/${tool.slug}`,
+  href: translatePath(`/tools/${tool.slug}`),
   description: tool.category,
 }));
 
 const informationItems = [
   {
-    label: 'Ciphers Guide',
-    href: '/information/ciphers',
-    description: 'Types, history, and how ciphers work',
+    label: t('nav.info.ciphers'),
+    href: translatePath('/information/ciphers'),
+    description: t('nav.info.ciphers.desc'),
   },
   {
-    label: 'Polybius Square Ciphers',
-    href: '/information/polybius-square',
-    description: 'Grid-based ciphers and their family',
+    label: t('nav.info.polybius'),
+    href: translatePath('/information/polybius-square'),
+    description: t('nav.info.polybius.desc'),
   },
   {
-    label: 'Encoding Schemes',
-    href: '/information/encoding',
-    description: 'Base64, URL encoding, Unicode, and more',
+    label: t('nav.info.encoding'),
+    href: translatePath('/information/encoding'),
+    description: t('nav.info.encoding.desc'),
   },
   {
-    label: 'Cryptography Guide',
-    href: '/information/cryptography',
-    description: 'Modern cryptography and its building blocks',
+    label: t('nav.info.cryptography'),
+    href: translatePath('/information/cryptography'),
+    description: t('nav.info.cryptography.desc'),
   },
   {
-    label: 'About Us',
-    href: '/information/about',
-    description: 'Our mission and supported ciphers',
+    label: t('nav.info.about'),
+    href: translatePath('/information/about'),
+    description: t('nav.info.about.desc'),
   },
 ];
 
-const canonicalUrl = `https://rot-13.com${canonicalPath}`;
-const ogImageUrl = `https://rot-13.com${ogImage}`;
-const siteName = 'ROT 13 — rot-13.com';
+const alternateLinks = getAlternateLinks(canonicalPath);
+const homeHref = translatePath('/');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={detectedLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -93,12 +115,22 @@ const siteName = 'ROT 13 — rot-13.com';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {
+      alternateLinks.map((alt) => (
+        <link rel="alternate" hreflang={alt.lang} href={alt.href} />
+      ))
+    }
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocales[detectedLang]} />
+    {
+      Object.entries(ogLocales)
+        .filter(([code]) => code !== detectedLang)
+        .map(([, ogLoc]) => <meta property="og:locale:alternate" content={ogLoc} />)
+    }
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -117,7 +149,7 @@ const siteName = 'ROT 13 — rot-13.com';
       <header class="flex flex-wrap items-center justify-between gap-3 bg-black px-4 py-3 text-white">
         <div class="flex items-center gap-3 shrink-0">
           <a
-            href="/"
+            href={homeHref}
             class="inline-flex items-center gap-2 font-black tracking-tight text-white no-underline hover:opacity-90"
           >
             <span class="bg-[#e91d2a] px-2 py-0.5 text-sm font-black tracking-wider text-white">
@@ -126,38 +158,39 @@ const siteName = 'ROT 13 — rot-13.com';
             <span class="text-sm font-bold tracking-wide text-neutral-300">rot-13.com</span>
           </a>
           <span class="hidden text-xs text-neutral-400 sm:inline">
-            Modular Cipher &amp; Encoding Pipeline
+            {t('site.tagline')}
           </span>
         </div>
 
         <nav aria-label="Primary navigation" class="flex flex-wrap items-center justify-center gap-1 text-xs font-bold relative flex-1 max-w-[520px]">
           <a
-            href="/"
+            href={homeHref}
             class={[
               'relative rounded-none border border-transparent bg-black px-2.5 py-1 text-xs font-bold whitespace-nowrap outline-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
-              currentPath === '/' ? 'text-[#e91d2a]' : 'text-white',
+              strippedCurrentPath === '/' ? 'text-[#e91d2a]' : 'text-white',
             ].join(' ')}
-            aria-current={currentPath === '/' ? 'page' : undefined}
+            aria-current={strippedCurrentPath === '/' ? 'page' : undefined}
           >
-            Home
+            {t('nav.home')}
           </a>
           <NavDropdown
-            label="Tools"
+            label={t('nav.tools')}
             items={toolItems}
             categoryActive={isToolsActive}
             currentPath={currentPath}
           />
           <NavDropdown
-            label="Information"
+            label={t('nav.information')}
             items={informationItems}
             categoryActive={isInformationActive}
             currentPath={currentPath}
           />
         </nav>
 
-        <div class="flex items-center shrink-0">
-          <span class="hidden border border-black bg-[#fcc20f] px-2 py-0.5 text-[11px] font-black text-black md:inline">
-            100% CLIENT-SIDE
+        <div class="flex items-center gap-2 shrink-0">
+          <LanguagePicker lang={detectedLang} currentPath={currentPath} />
+          <span class="hidden border border-black bg-[#fcc20f] px-2 py-0.5 text-[11px] font-black text-black lg:inline">
+            {t('site.badge')}
           </span>
         </div>
       </header>
@@ -169,17 +202,15 @@ const siteName = 'ROT 13 — rot-13.com';
       <footer class="border-t border-[var(--border-card)] bg-[var(--bg-card)] px-4 py-6 text-xs text-[var(--text-muted)]">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <div>
-            <strong class="text-[var(--text-primary)]">ROT 13 (rot-13.com)</strong> — All cipher
-            operations run locally in your browser. Keys and plaintext are never transmitted to any
-            server.
+            <strong class="text-[var(--text-primary)]">ROT 13 (rot-13.com)</strong> — {t('footer.desc')}
           </div>
-          <div class="flex items-center gap-4">
-            <a href="/privacy-policy" class="underline hover:text-[var(--text-primary)]">Privacy Policy</a>
-            <a href="/information/about" class="underline hover:text-[var(--text-primary)]">About</a>
-            <a href="/terms" class="underline hover:text-[var(--text-primary)]">Terms</a>
-            <a href="/contact" class="underline hover:text-[var(--text-primary)]">Contact</a>
-            <a href="/sitemap.xml" class="underline hover:text-[var(--text-primary)]">Sitemap</a>
-            <a href="/robots.txt" class="underline hover:text-[var(--text-primary)]">Robots</a>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href={translatePath('/privacy-policy')} class="underline hover:text-[var(--text-primary)]">{t('footer.privacy')}</a>
+            <a href={translatePath('/information/about')} class="underline hover:text-[var(--text-primary)]">{t('footer.about')}</a>
+            <a href={translatePath('/terms')} class="underline hover:text-[var(--text-primary)]">{t('footer.terms')}</a>
+            <a href={translatePath('/contact')} class="underline hover:text-[var(--text-primary)]">{t('footer.contact')}</a>
+            <a href="/sitemap.xml" class="underline hover:text-[var(--text-primary)]">{t('footer.sitemap')}</a>
+            <a href="/robots.txt" class="underline hover:text-[var(--text-primary)]">{t('footer.robots')}</a>
           </div>
         </div>
       </footer>

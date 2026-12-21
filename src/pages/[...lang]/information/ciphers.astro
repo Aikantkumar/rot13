@@ -1,0 +1,13 @@
+---
+import InfoGuideView from '../../../components/InfoGuideView.astro';
+import type { Lang } from '../../../i18n/ui';
+import { getLangFromUrl, getLangStaticPaths } from '../../../i18n/utils';
+
+export function getStaticPaths() {
+  return getLangStaticPaths();
+}
+
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? getLangFromUrl(Astro.url);
+---
+
+<InfoGuideView slug="ciphers" lang={lang} ctaHref="/" />

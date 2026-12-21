@@ -1,0 +1,88 @@
+---
+import { CONTACT_CONTENT } from '../../i18n/pages/legal';
+import type { Lang } from '../../i18n/ui';
+import { getLangFromUrl, getLangStaticPaths, useTranslatedPath } from '../../i18n/utils';
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return getLangStaticPaths();
+}
+
+const lang: Lang = (Astro.params.lang as Lang | undefined) ?? getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
+const c = CONTACT_CONTENT[lang];
+---
+
+<Layout
+  lang={lang}
+  title={c.metaTitle}
+  description={c.metaDescription}
+  canonicalPath="/contact"
+  keywords={c.metaKeywords}
+>
+  <section class="mx-auto max-w-4xl px-4 py-10 border-t border-black bg-[var(--bg-page)]">
+    <div class="border border-black bg-[var(--bg-card)] p-6 sm:p-10">
+      <div class="border-b border-black bg-[#c0d4a7] px-4 py-3 mb-6">
+        <h1 class="text-3xl font-black tracking-tight text-black sm:text-4xl uppercase">
+          {c.h1}
+        </h1>
+      </div>
+
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+        {c.intro}
+      </p>
+
+      <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+        {c.emailHeading}
+      </h2>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+        {c.emailPrefix}{' '}
+        <a href="mailto:hello@rot-13.com" class="text-[#0000ee] underline hover:opacity-80 font-bold">
+          hello@rot-13.com
+        </a>
+      </p>
+
+      <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+        {c.topicsHeading}
+      </h2>
+      <ul class="list-disc list-inside text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6 space-y-2">
+        {c.topics.map((topic) => <li>{topic}</li>)}
+      </ul>
+
+      <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] mb-3 uppercase mt-8">
+        {c.beforeHeading}
+      </h2>
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-4">
+        {c.beforeIntro}
+      </p>
+      <ul class="list-disc list-inside text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6 space-y-2">
+        <li>
+          <a href={translatePath('/privacy-policy')} class="text-[#0000ee] underline hover:opacity-80">
+            {c.privacyLink}
+          </a>{' '}
+          &mdash; {c.privacyDesc}
+        </li>
+        <li>
+          <a href={translatePath('/terms')} class="text-[#0000ee] underline hover:opacity-80">
+            {c.termsLink}
+          </a>{' '}
+          &mdash; {c.termsDesc}
+        </li>
+        <li>
+          <a href={translatePath('/information/about')} class="text-[#0000ee] underline hover:opacity-80">
+            {c.aboutLink}
+          </a>{' '}
+          &mdash; {c.aboutDesc}
+        </li>
+      </ul>
+
+      <p class="text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6">
+        {c.reminder}
+      </p>
+
+      <div class="border border-black bg-[#fcc20f] p-4 mt-8">
+        <p class="text-sm text-black font-serif leading-relaxed">{c.banner}</p>
+      </div>
+    </div>
+  </section>
+</Layout>

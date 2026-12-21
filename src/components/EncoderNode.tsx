@@ -12,6 +12,9 @@ import {
 import type { BrickDirection, BrickSettings } from '../engine/Brick';
 import type { Encoder } from '../engine/Encoder';
 import type { BrickRunState } from '../engine/Pipe';
+import { getLocalizedEncoderMeta } from '../i18n/encoders';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
 import { SettingsForm } from './SettingsForm';
 
 interface EncoderNodeProps {
@@ -29,6 +32,7 @@ interface EncoderNodeProps {
   isDragTarget: boolean;
   onHoverChange: (nodeId: string | null) => void;
   registerNodeRef: (nodeId: string, el: HTMLDivElement | null) => void;
+  lang?: Lang;
 }
 
 const ENCODER_TINT_MAP: Record<string, string> = {
@@ -55,7 +59,10 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
   isDragTarget,
   onHoverChange,
   registerNodeRef,
+  lang = 'en',
 }) => {
+  const t = useTranslations(lang);
+  const meta = getLocalizedEncoderMeta(lang, encoder.meta);
   const [collapsed, setCollapsed] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
   const tintClass = ENCODER_TINT_MAP[encoder.type] ?? 'bg-[#a5b8c0]';
@@ -108,7 +115,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
         <div className="flex min-w-0 items-center gap-1.5">
           <span
             className="cursor-grab text-[var(--text-muted)] active:cursor-grabbing"
-            title="Drag to reorder"
+            title={t('encoder.drag')}
             aria-hidden="true"
           >
             <GripVertical className="h-4 w-4" />
@@ -119,7 +126,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
             aria-label={`Status: ${state.status}`}
           />
           <span className="truncate text-sm font-black tracking-wide text-[var(--text-primary)] uppercase">
-            {encoder.meta.name}
+            {meta.name}
           </span>
         </div>
 
@@ -128,8 +135,8 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
             type="button"
             onClick={() => onMove(index, index - 1)}
             disabled={index === 0}
-            aria-label={`Move ${encoder.meta.name} left`}
-            title="Move left"
+            aria-label={`${t('encoder.moveLeft')} ${meta.name}`}
+            title={t('encoder.moveLeft')}
             className="rounded-none p-1 text-[var(--text-muted)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)] disabled:opacity-30"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -138,8 +145,8 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
             type="button"
             onClick={() => onMove(index, index + 1)}
             disabled={index === totalEncoders - 1}
-            aria-label={`Move ${encoder.meta.name} right`}
-            title="Move right"
+            aria-label={`${t('encoder.moveRight')} ${meta.name}`}
+            title={t('encoder.moveRight')}
             className="rounded-none p-1 text-[var(--text-muted)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)] disabled:opacity-30"
           >
             <ArrowRight className="h-3.5 w-3.5" />
@@ -147,7 +154,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
-            aria-label={collapsed ? `Expand ${encoder.meta.name}` : `Collapse ${encoder.meta.name}`}
+            aria-label={collapsed ? `Expand ${meta.name}` : `Collapse ${meta.name}`}
             aria-expanded={!collapsed}
             className="rounded-none p-1 text-[var(--text-muted)] hover:bg-[var(--bg-card-muted)] hover:text-[var(--text-primary)]"
           >
@@ -160,8 +167,8 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
           <button
             type="button"
             onClick={() => onRemove(encoder.id)}
-            aria-label={`Remove ${encoder.meta.name}`}
-            title="Remove brick"
+            aria-label={`${t('encoder.remove')} ${meta.name}`}
+            title={t('encoder.remove')}
             className="rounded-none p-1 text-[var(--text-muted)] hover:bg-red-500/10 hover:text-red-600"
           >
             <X className="h-3.5 w-3.5" />
@@ -174,7 +181,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
         <div
           className="inline-flex rounded-none border border-black bg-[var(--bg-card)] p-0.5 dark:border-neutral-600"
           role="group"
-          aria-label={`${encoder.meta.name} direction`}
+          aria-label={`${meta.name} direction`}
         >
           {(['encode', 'decode'] as const).map((dir) => {
             const active = encoder.direction === dir;
@@ -189,7 +196,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                {dir}
+                {t(dir === 'encode' ? 'encoder.encode' : 'encoder.decode')}
               </button>
             );
           })}
@@ -198,30 +205,30 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
         <button
           type="button"
           onClick={() => setShowInfo((s) => !s)}
-          aria-label={`About ${encoder.meta.name}`}
+          aria-label={`${t('encoder.info')} ${meta.name}`}
           aria-expanded={showInfo}
           className="inline-flex items-center gap-1 rounded-none border border-black bg-[var(--bg-card)] px-2 py-0.5 text-[11px] font-bold text-[var(--text-primary)] hover:bg-[var(--bg-card-muted)] dark:border-neutral-600"
         >
           <Info className="h-3.5 w-3.5" />
-          Info
+          {t('encoder.info')}
         </button>
       </div>
 
       {/* Body */}
       {!collapsed && (
         <div className={`space-y-3 p-3.5 text-black ${tintClass}`}>
-          <p className="text-xs leading-snug text-black">{encoder.meta.description}</p>
+          <p className="text-xs leading-snug text-black">{meta.description}</p>
 
           {showInfo && (
             <div className="rounded-none border border-black bg-white/90 p-2.5 text-xs leading-relaxed text-black">
-              {encoder.meta.explainer}
+              {meta.explainer}
             </div>
           )}
 
-          {encoder.meta.securityNotice && (
+          {meta.securityNotice && (
             <div className="flex items-start gap-2 rounded-none border border-black bg-[#fcc20f] px-2.5 py-2 text-xs font-medium text-black">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{encoder.meta.securityNotice}</span>
+              <span>{meta.securityNotice}</span>
             </div>
           )}
 
@@ -231,11 +238,12 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
             schema={encoder.meta.settingsSchema}
             settings={encoder.settings}
             onChange={(patch) => onUpdateSettings(encoder.id, patch)}
+            lang={lang}
           />
 
           {state.telemetry?.rotorPositions && (
             <div className="flex items-center justify-between rounded-none border border-black bg-white px-2.5 py-1.5 text-xs text-black">
-              <span className="font-bold text-black/75">Live Rotor Pos:</span>
+              <span className="font-bold text-black/75">{t('encoder.rotorPos')}</span>
               <span className="font-mono font-bold tracking-widest text-black">
                 {state.telemetry.rotorPositions}
               </span>
@@ -244,7 +252,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
 
           {state.telemetry?.bytes && (
             <div className="flex items-center justify-between rounded-none border border-black bg-white px-2.5 py-1.5 text-xs text-black">
-              <span className="font-bold text-black/75">Bytes:</span>
+              <span className="font-bold text-black/75">{t('encoder.bytes')}</span>
               <span className="font-mono text-black">{state.telemetry.bytes}</span>
             </div>
           )}
@@ -260,7 +268,7 @@ export const EncoderNode: React.FC<EncoderNodeProps> = ({
 
           {state.status === 'waiting' && (
             <div className="rounded-none border border-black bg-[#fcc20f] px-2.5 py-1.5 text-xs font-bold text-black">
-              Waiting for valid input
+              {t('viewer.waiting')}
             </div>
           )}
         </div>
