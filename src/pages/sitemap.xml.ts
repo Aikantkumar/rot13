@@ -5,10 +5,22 @@ export const GET: APIRoute = () => {
   const base = 'https://rot-13.com';
   const urls: string[] = [`${base}/`];
 
+  const informationPages = [
+    '/information/ciphers',
+    '/information/polybius-square',
+    '/information/encoding',
+    '/information/cryptography',
+    '/information/about',
+  ];
+
+  for (const page of informationPages) {
+    urls.push(`${base}${page}`);
+  }
+
   for (const preset of TOOL_PRESETS) {
-    urls.push(`${base}/pipes/${preset.slug}`);
-    urls.push(`${base}/pipes/${preset.slug}-encoder`);
-    urls.push(`${base}/pipes/${preset.slug}-decoder`);
+    urls.push(`${base}/tools/${preset.slug}`);
+    urls.push(`${base}/tools/${preset.slug}-encoder`);
+    urls.push(`${base}/tools/${preset.slug}-decoder`);
   }
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

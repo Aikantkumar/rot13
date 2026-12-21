@@ -10,4 +10,12 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  redirects: {
+    '/ciphers': '/information/ciphers',
+    '/polybius-square': '/information/polybius-square',
+    '/encoding': '/information/encoding',
+    '/cryptography': '/information/cryptography',
+    '/about': '/information/about',
+    '/pipes/[slug]': '/tools/[slug]',
+  },
 });

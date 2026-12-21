@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import NavDropdown from '../components/NavDropdown.astro';
+import { TOOL_PRESETS } from '../store/presets';
 
 interface Props {
   title: string;
@@ -32,6 +34,45 @@ const {
     },
   },
 } = Astro.props;
+
+const currentPath = Astro.url.pathname;
+
+const isToolsActive = currentPath.startsWith('/tools/');
+const isInformationActive = currentPath.startsWith('/information/');
+
+const toolItems = TOOL_PRESETS.map((tool) => ({
+  label: tool.name,
+  href: `/tools/${tool.slug}`,
+  description: tool.category,
+}));
+
+const informationItems = [
+  {
+    label: 'Ciphers Guide',
+    href: '/information/ciphers',
+    description: 'Types, history, and how ciphers work',
+  },
+  {
+    label: 'Polybius Square Ciphers',
+    href: '/information/polybius-square',
+    description: 'Grid-based ciphers and their family',
+  },
+  {
+    label: 'Encoding Schemes',
+    href: '/information/encoding',
+    description: 'Base64, URL encoding, Unicode, and more',
+  },
+  {
+    label: 'Cryptography Guide',
+    href: '/information/cryptography',
+    description: 'Modern cryptography and its building blocks',
+  },
+  {
+    label: 'About Us',
+    href: '/information/about',
+    description: 'Our mission and supported ciphers',
+  },
+];
 
 const canonicalUrl = `https://rot-13.com${canonicalPath}`;
 const ogImageUrl = `https://rot-13.com${ogImage}`;
@@ -90,31 +131,28 @@ const siteName = 'ROT 13 — rot-13.com';
         </div>
 
         <nav aria-label="Primary navigation" class="flex flex-wrap items-center justify-center gap-1 text-xs font-bold relative flex-1 max-w-[520px]">
-          <details class="group relative">
-            <summary class="relative bg-black px-2.5 py-1 text-neutral-200 hover:text-white outline-none cursor-default list-none whitespace-nowrap">
-              Tools <span class="inline-block ml-1 text-[10px]">▼</span>
-            </summary>
-            <div class="absolute left-0 mt-1 bg-black border border-black text-xs font-bold z-50 min-w-[150px] overflow-hidden">
-              <a href="/pipes/rot13" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">ROT13</a>
-              <a href="/pipes/enigma-machine" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Enigma Machine</a>
-              <a href="/pipes/affine-cipher" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Affine Cipher</a>
-              <a href="/pipes/bifid-cipher" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Bifid Cipher</a>
-              <a href="/pipes/bacon-cipher" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Bacon Cipher</a>
-              <a href="/pipes/rc4" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">RC4</a>
-            </div>
-          </details>
-          <details class="group relative">
-            <summary class="relative bg-black px-2.5 py-1 text-neutral-200 hover:text-white outline-none cursor-default list-none whitespace-nowrap">
-              Information <span class="inline-block ml-1 text-[10px]">▼</span>
-            </summary>
-            <div class="absolute left-0 mt-1 bg-black border border-black text-xs font-bold z-50 min-w-[150px] overflow-hidden">
-              <a href="/ciphers" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Ciphers Guide</a>
-              <a href="/polybius-square" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Polybius Square Ciphers</a>
-              <a href="/encoding" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Encoding Schemes</a>
-              <a href="/cryptography" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">Cryptography Guide</a>
-              <a href="/about" class="block px-2.5 py-1 border-b border-black text-neutral-200 hover:text-white hover:bg-neutral-900">About Us</a>
-            </div>
-          </details>
+          <a
+            href="/"
+            class={[
+              'relative rounded-none border border-transparent bg-black px-2.5 py-1 text-xs font-bold whitespace-nowrap outline-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
+              currentPath === '/' ? 'text-[#e91d2a]' : 'text-white',
+            ].join(' ')}
+            aria-current={currentPath === '/' ? 'page' : undefined}
+          >
+            Home
+          </a>
+          <NavDropdown
+            label="Tools"
+            items={toolItems}
+            categoryActive={isToolsActive}
+            currentPath={currentPath}
+          />
+          <NavDropdown
+            label="Information"
+            items={informationItems}
+            categoryActive={isInformationActive}
+            currentPath={currentPath}
+          />
         </nav>
 
         <div class="flex items-center shrink-0">
@@ -137,7 +175,7 @@ const siteName = 'ROT 13 — rot-13.com';
           </div>
           <div class="flex items-center gap-4">
             <a href="/privacy-policy" class="underline hover:text-[var(--text-primary)]">Privacy Policy</a>
-            <a href="/about" class="underline hover:text-[var(--text-primary)]">About</a>
+            <a href="/information/about" class="underline hover:text-[var(--text-primary)]">About</a>
             <a href="/terms" class="underline hover:text-[var(--text-primary)]">Terms</a>
             <a href="/contact" class="underline hover:text-[var(--text-primary)]">Contact</a>
             <a href="/sitemap.xml" class="underline hover:text-[var(--text-primary)]">Sitemap</a>

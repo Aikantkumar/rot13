@@ -1,0 +1,207 @@
+---
+interface NavDropdownItem {
+  label: string;
+  href: string;
+  description: string;
+}
+
+interface Props {
+  label: string;
+  items: NavDropdownItem[];
+  categoryActive?: boolean;
+  currentPath?: string;
+}
+
+const { label, items, categoryActive = false, currentPath = Astro.url.pathname } = Astro.props;
+
+const dropdownId = `nav-dropdown-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const triggerId = `${dropdownId}-trigger`;
+const panelId = `${dropdownId}-panel`;
+
+const isCurrent = (href: string) =>
+  currentPath === href ||
+  currentPath === `${href}-encoder` ||
+  currentPath === `${href}-decoder`;
+---
+
+<div
+  data-dropdown={dropdownId}
+  class="relative group"
+>
+  <button
+    id={triggerId}
+    type="button"
+    aria-expanded="false"
+    aria-controls={panelId}
+    class={[
+      'relative flex items-center gap-1.5 rounded-none border border-transparent bg-black px-2.5 py-1 text-xs font-bold text-neutral-200 whitespace-nowrap outline-none cursor-pointer',
+      categoryActive ? 'text-[#e91d2a]' : 'hover:text-white',
+      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
+    ].join(' ')}
+  >
+    {label}
+    <svg
+      class="chevron shrink-0"
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M3.5 4.5 6 7l2.5-2.5"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+  <div
+    id={panelId}
+    data-panel
+    hidden
+    class="absolute z-50 mt-1 w-full left-0 right-0 bg-black border border-neutral-800 text-xs font-bold text-neutral-200 overflow-hidden rounded-none flex flex-col max-h-[44vh] overflow-y-auto sm:w-[260px] sm:max-h-none sm:overflow-visible"
+  >
+    <ul class="m-0 p-0 list-none flex flex-col border-t border-neutral-800">
+      {items.map((item) => {
+        const current = isCurrent(item.href);
+        return (
+          <li key={item.href}>
+            <a
+              href={item.href}
+              aria-current={current ? 'page' : undefined}
+              class={[
+                'block px-2.5 py-2 min-h-[44px] flex items-center gap-2 border-b border-neutral-800 last:border-b-0',
+                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
+                current
+                  ? 'bg-[#0a0a0a] border-l-2 border-[#e91d2a] pl-2 text-white'
+                  : 'text-neutral-200 hover:text-white hover:bg-neutral-900',
+              ].join(' ')}
+            >
+              <span class="leading-none">{item.label}</span>
+              {current ? (
+                <span class="ml-auto min-w-0 flex-shrink" />
+              ) : (
+                <span class="ml-auto min-w-0 truncate flex-shrink text-[11px] leading-none text-neutral-500">
+                  {item.description}
+                </span>
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .chevron {
+    transition: transform 150ms ease;
+  }
+  .chevron.rotate-180 {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chevron {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script define:vars={{ triggerId, panelId, dropdownId }}>
+  (function () {
+    const trigger = document.getElementById(triggerId);
+    const panel = document.getElementById(panelId);
+    if (!trigger || !panel) return;
+
+    const links = Array.from(panel.querySelectorAll('a'));
+    const chevron = trigger.querySelector('.chevron');
+    let expanded = false;
+
+    function setExpanded(open) {
+      expanded = open;
+      trigger.setAttribute('aria-expanded', String(open));
+      if (chevron) chevron.classList.toggle('rotate-180', open);
+      panel.hidden = !open;
+      if (open) {
+        const first = links[0];
+        if (first) first.focus();
+        window.dispatchEvent(
+          new CustomEvent('nav-dropdown:open', {
+            detail: { id: dropdownId },
+            bubbles: true,
+          }),
+        );
+      }
+    }
+
+    function close() {
+      if (!expanded) return;
+      setExpanded(false);
+      trigger.focus();
+    }
+
+    function open() {
+      if (expanded) return;
+      setExpanded(true);
+    }
+
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (expanded) close();
+      else open();
+    });
+
+    trigger.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' && !expanded) {
+        event.preventDefault();
+        open();
+      }
+    });
+
+    window.addEventListener('nav-dropdown:open', (event) => {
+      if (event.detail && event.detail.id !== dropdownId) close();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (expanded && !trigger.contains(event.target) && !panel.contains(event.target)) {
+        close();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && expanded) {
+        event.preventDefault();
+        close();
+      }
+    });
+
+    panel.addEventListener('keydown', (event) => {
+      if (!expanded) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Home' || event.key === 'End') {
+        event.preventDefault();
+        const index = links.indexOf(event.target);
+        let next;
+        if (event.key === 'ArrowDown') {
+          next = index < links.length - 1 ? links[index + 1] : links[0];
+        } else if (event.key === 'ArrowUp') {
+          next = index > 0 ? links[index - 1] : links[links.length - 1];
+        } else if (event.key === 'Home') {
+          next = links[0];
+        } else {
+          next = links[links.length - 1];
+        }
+        if (next) next.focus();
+      }
+    });
+
+    panel.addEventListener('focusout', (event) => {
+      if (expanded && !trigger.contains(event.relatedTarget) && !panel.contains(event.relatedTarget)) {
+        close();
+      }
+    });
+  })();
+</script>

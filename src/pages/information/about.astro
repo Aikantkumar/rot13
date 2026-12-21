@@ -1,12 +1,12 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { TOOL_PRESETS } from '../store/presets';
+import Layout from '../../layouts/Layout.astro';
+import { TOOL_PRESETS } from '../../store/presets';
 
 ---
 <Layout
   title="About Us — rot-13.com | Free Client-Side Cipher Tools"
   description="About rot-13.com: a free online modular cipher and encoding pipeline. ROT 13, Enigma Machine, Affine, Bifid, Bacon, and RC4 tools run 100% client-side in your browser."
-  canonicalPath="/about"
+  canonicalPath="/information/about"
   keywords="about rot-13.com, about us, free cipher tools, client-side encoding decoding, rot-13.com history"
 >
   <section class="mx-auto max-w-4xl px-4 py-10 border-t border-black bg-[var(--bg-page)]">
@@ -42,7 +42,7 @@ import { TOOL_PRESETS } from '../store/presets';
             <div class="border border-black bg-[var(--bg-card)] p-4">
               <div class="flex items-center justify-between border-b border-black px-2 py-1 mb-2">
                 <a
-                  href={`/pipes/${tool.slug}`}
+                  href={`/tools/${tool.slug}`}
                   class="text-sm font-black tracking-wide text-[var(--text-primary)] uppercase hover:underline"
                 >
                   {tool.name}

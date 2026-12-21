@@ -36,7 +36,7 @@ const pageH1 = `${preset.h1}${modeSuffix}`;
   title={pageTitle}
   description={preset.metaDescription}
   keywords={preset.keywords}
-  canonicalPath={`/pipes/${routeSlug}`}
+  canonicalPath={`/tools/${routeSlug}`}
 >
   <section class="border-b border-[var(--border-card)] bg-[var(--bg-card)] px-4 py-5">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
@@ -53,7 +53,7 @@ const pageH1 = `${preset.h1}${modeSuffix}`;
 
       <div class="flex items-center gap-2 text-xs font-bold">
         <a
-          href={`/pipes/${preset.slug}-encoder`}
+          href={`/tools/${preset.slug}-encoder`}
           class={`border border-black px-2.5 py-1 dark:border-neutral-600 ${
             directionOverride === 'encode'
               ? 'bg-black text-white dark:bg-white dark:text-black'
@@ -63,7 +63,7 @@ const pageH1 = `${preset.h1}${modeSuffix}`;
           Encoder
         </a>
         <a
-          href={`/pipes/${preset.slug}-decoder`}
+          href={`/tools/${preset.slug}-decoder`}
           class={`border border-black px-2.5 py-1 dark:border-neutral-600 ${
             directionOverride === 'decode'
               ? 'bg-black text-white dark:bg-white dark:text-black'
