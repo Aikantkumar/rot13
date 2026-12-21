@@ -49,6 +49,13 @@ const canonicalPath = `/information/${slug}`;
                 {p}
               </p>
             ))}
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul class="list-disc list-inside text-lg leading-relaxed text-[var(--text-secondary)] font-serif mb-6 space-y-2">
+                {sec.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
             {sec.callout && (
               <div class="border border-black mb-6 p-4 font-serif">
                 <div class="border-b border-black bg-[#fcc20f] px-4 py-2 mb-3">

@@ -144,13 +144,69 @@ const deepDive = TOOL_DEEP_DIVES[preset.slug]?.[lang];
 
     {
       deepDive && (
-        <div class="border border-black bg-[var(--bg-card)] p-6 sm:p-8 space-y-4">
-          <h2 class="text-2xl font-black tracking-tight text-[var(--text-primary)] uppercase">
-            {deepDive.heading}
-          </h2>
+        <div class="border border-black bg-[var(--bg-card)] p-6 sm:p-8 space-y-6">
+          <div class="border-b border-black bg-[#c0d4a7] px-4 py-3">
+            <h2 class="text-2xl font-black tracking-tight text-black uppercase sm:text-3xl">
+              {deepDive.heading}
+            </h2>
+          </div>
           {deepDive.paragraphs.map((p) => (
             <p class="text-base leading-relaxed text-[var(--text-secondary)] font-serif">{p}</p>
           ))}
+          {deepDive.sections &&
+            deepDive.sections.map((sec) => (
+              <div class="space-y-3 pt-2">
+                <h3 class="text-xl font-black tracking-tight text-[var(--text-primary)] uppercase">
+                  {sec.heading}
+                </h3>
+                {sec.paragraphs.map((p) => (
+                  <p class="text-base leading-relaxed text-[var(--text-secondary)] font-serif">
+                    {p}
+                  </p>
+                ))}
+                {sec.bullets && sec.bullets.length > 0 && (
+                  <ul class="list-disc list-inside text-base leading-relaxed text-[var(--text-secondary)] font-serif space-y-1.5">
+                    {sec.bullets.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                )}
+                {sec.callout && (
+                  <div class="border border-black p-4 font-serif">
+                    <div class="border-b border-black bg-[#fcc20f] px-3 py-1.5 mb-2">
+                      <h4 class="text-xs font-black uppercase text-black">{sec.callout.title}</h4>
+                    </div>
+                    <p class="text-xs text-[var(--text-secondary)] font-mono leading-relaxed">
+                      {sec.callout.body}
+                    </p>
+                  </div>
+                )}
+                {sec.table && (
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border border-black text-sm font-serif leading-relaxed">
+                      <thead>
+                        <tr class="border-b border-black bg-[#f3f4f6] text-black">
+                          {sec.table.headers.map((h) => (
+                            <th class="border border-black p-2 font-black uppercase">{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody class="text-[var(--text-secondary)]">
+                        {sec.table.rows.map((row) => (
+                          <tr class="border-b border-black">
+                            {row.map((cell, idx) => (
+                              <td class={`border border-black p-2 ${idx === 0 ? 'font-black' : ''}`}>
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            ))}
           {deepDive.faq && (
             <div class="grid gap-3 pt-2 sm:grid-cols-2">
               {deepDive.faq.map((item) => (

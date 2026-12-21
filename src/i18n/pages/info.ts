@@ -39,41 +39,66 @@ export const INFO_CONTENT: Record<InfoSlug, Record<Lang, InfoGuideContent>> = {
       h1: 'Ciphers Guide',
       subtitle: 'Types, history, and how classical ciphers work',
       intro:
-        'A cipher is a method for transforming information so that its meaning is hidden from anyone who does not know the method or the key. This guide explains the major families of classical ciphers and how they work.',
+        'A cipher is a structured method for transforming readable information into an obscured form so that its meaning remains hidden from anyone who does not possess the method or the secret key. For thousands of years—from wax-sealed Roman dispatches and Renaissance diplomatic letters to World War II electro-mechanical rotor machines—ciphers have shaped warfare, commerce, literature, and modern computer science. This educational guide explains the major families of classical ciphers, how they operate, why they were eventually broken, and how they connect to the interactive tools inside our cipher pipeline.',
       ctaText: 'Want to try encoding or decoding text yourself?',
       ctaLinkLabel: 'Open the Cipher Pipeline →',
       sections: [
         {
           heading: 'What Is a Cipher?',
           paragraphs: [
-            'A cipher takes readable plaintext and converts it into obscured ciphertext using a fixed algorithm and often a secret key. To recover the original message, the recipient applies the reverse process, known as decryption.',
+            'At its core, a cipher takes readable input called plaintext and transforms it into obscured output called ciphertext using a well-defined procedure known as an algorithm. Most ciphers also rely on a key—a piece of secret information (such as a numeric shift, a keyword, a grid permutation, or rotor wiring) that governs the exact transformation. The authorized recipient reverses the process with the matching key, a step called decryption or decoding.',
+            'Classical ciphers should not be confused with codes or encodings. A code substitutes entire words or phrases using a pre-shared codebook (for example, replacing "attack at dawn" with "BLUE JAY"). An encoding like Base64 or UTF-8 converts data into a transport-safe format without any secrecy goal. A cipher, by contrast, operates mathematically or structurally on individual characters, letter pairs, or bytes.',
           ],
           table: {
-            headers: ['Family', 'What It Does', 'Examples'],
+            headers: ['Family', 'What It Does', 'Classic Examples', 'Typical Weakness'],
             rows: [
-              ['Substitution', 'Replaces each letter or symbol with another while keeping letter order.', 'Caesar, Affine, ROT13, Vigenère, Bacon, A1Z26'],
-              ['Transposition', 'Keeps the same letters but rearranges their positions.', 'Rail fence, route cipher, columnar transposition'],
+              ['Monoalphabetic Substitution', 'Replaces each letter consistently with one fixed substitute.', 'Caesar, ROT13, Atbash, Affine, A1Z26', 'Preserves single-letter frequencies'],
+              ['Polyalphabetic Substitution', 'Changes the substitution alphabet across the message using a key.', 'Vigenère, Beaufort, Autokey, Enigma', 'Repeating key length or mechanical flaws'],
+              ['Transposition', 'Keeps the original letters but rearranges their positions.', 'Rail fence, route cipher, columnar transposition', 'Language anagramming and letter statistics'],
+              ['Fractionating Grid', 'Splits letters into coordinates, shuffles them, and recombines.', 'Polybius square, Bifid, Trifid, ADFGX', 'Digraph/trigraph analysis and modern search'],
             ],
           },
         },
         {
-          heading: 'Caesar Cipher & ROT13',
+          heading: 'Monoalphabetic Substitution: Caesar, ROT13, Atbash & Affine',
           paragraphs: [
-            'The Caesar cipher shifts each letter by a fixed number of positions down the alphabet. ROT13 is a special case with a shift of 13 — because the Latin alphabet has 26 letters, applying ROT13 twice returns the original text.',
+            'The Caesar cipher is among the earliest documented substitution ciphers, shifting each Latin letter forward by a fixed offset between 1 and 25. Its most famous modern descendant is ROT13, which fixes the shift at 13 so that applying the cipher twice restores the original text. The Atbash cipher mirrors the alphabet from front to back (A ↔ Z, B ↔ Y).',
+            'The Affine cipher generalizes both Caesar and Atbash with the linear modular formula E(x) = (a·x + b) mod 26. Setting a = 1 recovers Caesar; setting a = 25, b = 25 recovers Atbash. Although Affine introduces multiplication, it remains monoalphabetic: there are only 312 possible keys, and every occurrence of E in the plaintext maps to the exact same letter in the ciphertext.',
           ],
-          callout: { title: 'Example (Shift of 3)', body: 'HELLO → KHOOR (each letter moves 3 positions forward).' },
+          callout: { title: 'Example: Caesar Shift of 3', body: 'Plaintext: HELLO WORLD  →  Ciphertext: KHOOR ZRUOG (each letter moves 3 places forward)' },
         },
         {
-          heading: 'Affine, Vigenère & Bacon Ciphers',
+          heading: 'Frequency Analysis: How Substitution Ciphers Are Broken',
           paragraphs: [
-            'The Affine cipher maps each letter x via E(x) = (a·x + b) mod 26, where a must be coprime with 26. The Vigenère cipher uses a repeating keyword to apply multiple Caesar shifts, resisting simple frequency analysis.',
-            'Bacon’s cipher (1605) encodes each letter as a 5-bit sequence of two symbols (A/B or 0/1), allowing secret messages to be hidden inside normal text.',
+            'In the ninth century CE, Arab polymath Al-Kindi wrote one of the earliest treatises on cryptanalysis, introducing frequency analysis. Every natural language has a characteristic statistical fingerprint. In typical English prose, E appears roughly 12.7% of the time, followed by T (9.1%), A (8.2%), O (7.5%), and I (7.0%), while letters like Q, X, and Z are rare.',
+            'Because a monoalphabetic substitution never hides how often each symbol repeats, an analyst simply counts ciphertext letter frequencies, matches peaks against known language distributions, inspects common short words (such as THE and AND), and recovers the entire mapping without guessing the key.',
           ],
         },
         {
-          heading: 'Rotor Machines: The Enigma',
+          heading: 'Polyalphabetic Ciphers & Historical Rotor Machines',
           paragraphs: [
-            'The Enigma machine combined a plugboard, rotating wired wheels (rotors), and a reflector so that the same letter encrypted differently on every keypress. Allied cryptanalysts at Bletchley Park broke Enigma during World War II.',
+            'To defeat simple frequency analysis, cryptographers developed polyalphabetic ciphers such as the Vigenère cipher, which applies a repeating keyword to cycle through multiple Caesar shifts. For centuries Vigenère was nicknamed "le chiffre indéchiffrable" (the indecipherable cipher) until Charles Babbage and Friedrich Kasiski discovered how to detect repeating ciphertext sequences and deduce the keyword length.',
+            'In the twentieth century, electro-mechanical rotor machines automated polyalphabetic substitution at unprecedented scale. The German Enigma machine combined a plugboard (Steckerbrett), three or four rotating wired wheels, and a reflector so that the substitution alphabet changed on every keypress. Despite an astronomical keyspace, Polish mathematicians and British codebreakers at Bletchley Park exploited repeated keys, operator habits, and the reflector rule that no letter could encrypt to itself.',
+          ],
+        },
+        {
+          heading: 'Transposition, Fractionation & Steganography',
+          paragraphs: [
+            'Rather than replacing letters, transposition ciphers (such as the rail fence and columnar transposition ciphers) scramble letter order. Combining substitution and transposition yields a product cipher—a foundational concept still echoed in modern block ciphers like AES. Fractionating ciphers like Félix Delastelle’s Bifid cipher achieve a similar effect with pencil and paper by mapping letters to 5×5 Polybius coordinates and interleaving rows and columns.',
+            'Finally, steganographic ciphers such as Francis Bacon’s 1605 biliteral cipher conceal the very existence of a message. By encoding each letter as a 5-bit binary pattern of two symbols (A/B or 0/1) hidden inside subtle typeface differences, a secret dispatch can travel inside an apparently harmless printed letter.',
+          ],
+        },
+        {
+          heading: 'Why Classical Ciphers Still Matter Today',
+          paragraphs: [
+            'No classical cipher provides real-world security against modern computers, yet studying them remains essential. Every concept used in modern cryptography—substitution, permutation, confusion, diffusion, keyspace analysis, and statistical attacks—originated in classical cipher design. Exploring these historical algorithms hands-on builds intuition for why modern systems rely on rigorously vetted standards like AES-GCM, ChaCha20-Poly1305, and SHA-256.',
+          ],
+          bullets: [
+            'Try self-inverse shifts with our ROT13 Encoder & Decoder.',
+            'Explore modular multiplicative inverses in the Affine Cipher tool.',
+            'Experiment with fractionation and keywords in the Bifid Cipher tool.',
+            'Step through authentic rotor double-stepping in the Enigma Machine simulator.',
+            'Hide text in 5-bit binary symbols with Bacon’s Cipher.',
           ],
         },
       ],
@@ -449,39 +474,64 @@ export const INFO_CONTENT: Record<InfoSlug, Record<Lang, InfoGuideContent>> = {
       metaKeywords: 'cryptography, modern cryptography, block cipher, RC4, hash function, HMAC, symmetric encryption, asymmetric encryption',
       h1: 'Cryptography Guide',
       subtitle: 'Modern cryptography and its building blocks',
-      intro: 'Cryptography is the practice and study of techniques for securing information in the presence of adversaries: confidentiality, integrity, authentication, and non-repudiation.',
+      intro:
+        'Cryptography is the science and engineering practice of securing information and communications in the presence of adversaries. While classical ciphers focused almost exclusively on hiding written messages, modern cryptography underpins online banking, private messaging, HTTPS web browsing, software updates, digital signatures, and cloud storage. This guide outlines the core goals of cryptography, compares symmetric and asymmetric systems, and introduces the essential building blocks used across modern security engineering.',
       ctaText: 'Explore classical and stream ciphers in our interactive tool:',
       ctaLinkLabel: 'Open the Cipher Pipeline →',
       sections: [
         {
-          heading: 'Goals of Cryptography',
-          paragraphs: ['Modern cryptography protects data at rest and in transit through four core properties:'],
+          heading: 'The Four Core Goals of Cryptography',
+          paragraphs: [
+            'Modern cryptographic protocols are evaluated against four foundational security properties. Depending on the application, a system may require one, several, or all four guarantees simultaneously:',
+          ],
           table: {
-            headers: ['Goal', 'Meaning'],
+            headers: ['Goal', 'Definition', 'Everyday Example'],
             rows: [
-              ['Confidentiality', 'Only authorized parties can read the information.'],
-              ['Integrity', 'Any unauthorized modification is detectable.'],
-              ['Authentication', 'The identity of the sender or origin is verified.'],
-              ['Non-repudiation', 'The sender cannot later deny having sent the message.'],
+              ['Confidentiality', 'Only authorized parties holding the right key can read the plaintext.', 'HTTPS traffic encryption with TLS'],
+              ['Integrity', 'Any accidental corruption or malicious tampering is reliably detected.', 'SHA-256 checksums on software downloads'],
+              ['Authentication', 'The true identity of the sender or server is cryptographically verified.', 'TLS certificates and HMAC API signatures'],
+              ['Non-repudiation', 'A sender cannot credibly deny having created or signed a message.', 'Digital signatures on signed commits or contracts'],
             ],
           },
         },
         {
+          heading: 'Kerckhoffs’s Principle: Never Rely on Secrecy of the Algorithm',
+          paragraphs: [
+            'A cornerstone of modern security, formulated by Auguste Kerckhoffs in 1883, states that a cryptosystem should remain secure even if everything about the system—except the secret key—is public knowledge. Open, peer-reviewed algorithms like AES, ChaCha20, SHA-256, and Ed25519 have survived decades of scrutiny by global researchers. Proprietary "security through obscurity" schemes routinely fail the moment they are reverse-engineered.',
+          ],
+        },
+        {
           heading: 'Symmetric vs Asymmetric Cryptography',
           paragraphs: [
-            'Symmetric cryptography uses one shared secret key for both encryption and decryption (fast, ideal for bulk data). Asymmetric cryptography uses a public/private key pair to solve key exchange and digital signatures.',
+            'Symmetric cryptography uses the exact same shared secret key for both encryption and decryption. Because symmetric operations rely on fast bitwise math, lookups, and modular additions, they excel at encrypting gigabytes of files, disk partitions, and network streams. The primary operational challenge is key distribution: how do two distant parties safely agree on a shared secret over an untrusted network?',
+            'Asymmetric (public-key) cryptography solves that problem by generating a mathematically linked key pair: a public key that anyone may freely inspect, and a private key that never leaves its owner. Anyone can encrypt a message or verify a signature using the public key, yet only the private key holder can decrypt or sign. In practice, systems like TLS combine both worlds—using asymmetric key exchange (such as X25519) to agree on a short-lived symmetric session key, then encrypting bulk traffic with fast AEAD ciphers like AES-GCM or ChaCha20-Poly1305.',
           ],
         },
         {
-          heading: 'Block Ciphers, Stream Ciphers & RC4',
+          heading: 'Block Ciphers, Stream Ciphers & The Lesson of RC4',
           paragraphs: [
-            'Block ciphers (like AES) encrypt fixed-size blocks of bits. Stream ciphers (like RC4 or ChaCha20) generate a pseudorandom keystream XORed byte-by-byte with plaintext. Note that RC4 is now deprecated due to keystream biases.',
+            'Symmetric encryption splits into two main designs. Block ciphers—such as AES (Advanced Encryption Standard)—process fixed-size chunks of data (128 bits at a time) through multiple rounds of substitution and permutation, paired with a mode of operation such as GCM (Galois/Counter Mode) to encrypt arbitrary-length messages with authentication.',
+            'Stream ciphers generate a continuous pseudorandom keystream and XOR it byte-by-byte with plaintext. ChaCha20 is the leading modern stream cipher used across TLS 1.3 and mobile devices. Historically, RC4 (Rivest Cipher 4) filled that role in WEP and early TLS. Although remarkably fast and concise, RC4 suffered from early keystream biases and related-key weaknesses that led RFC 7465 to ban it from TLS. Reusing a keystream in any stream cipher creates a catastrophic "two-time pad," allowing attackers to XOR ciphertexts together and cancel out the key.',
           ],
         },
         {
-          heading: 'Hash Functions & HMAC',
+          heading: 'Cryptographic Hash Functions & HMAC',
           paragraphs: [
-            'Cryptographic hash functions (like SHA-256) map arbitrary data to a fixed-size digest in a one-way manner. HMAC combines a hash function with a secret key to verify both integrity and authenticity.',
+            'A cryptographic hash function (such as SHA-256 or BLAKE3) compresses input of any size into a fixed-length digest. Unlike encryption, hashing is strictly one-way: there is no key and no decryption step. Secure hash functions resist preimage attacks (reversing a digest back to input), second-preimage attacks, and collision attacks (finding two distinct inputs with the same digest).',
+            'When you need to authenticate a message using a shared secret key, simple hashing is insufficient because an attacker could modify the message and recompute the hash. HMAC (Hash-based Message Authentication Code) solves this by combining a cryptographic hash function with a secret key in a nested construction, guaranteeing both integrity and authenticity.',
+          ],
+        },
+        {
+          heading: 'Authenticated Encryption & Modern Best Practices',
+          paragraphs: [
+            'Historically, many breaches occurred not because the core cipher was broken, but because encryption lacked integrity verification—enabling padding-oracle and bit-flipping attacks. Modern engineers therefore default to AEAD (Authenticated Encryption with Associated Data) constructions that combine confidentiality and tamper detection in a single tested primitive:',
+          ],
+          bullets: [
+            'Use AES-256-GCM or ChaCha20-Poly1305 for symmetric encryption—never ECB mode, DES, or RC4.',
+            'Use Argon2id, scrypt, or bcrypt for password hashing—never plain SHA-256 or MD5.',
+            'Never reuse a nonce or IV with the same key in GCM, CTR, or stream ciphers.',
+            'Generate all keys and nonces from a cryptographically secure pseudorandom number generator (CSPRNG).',
+            'Treat classical ciphers like ROT13, Affine, Bifid, and Enigma strictly as educational tools and puzzles.',
           ],
         },
       ],
@@ -796,30 +846,66 @@ export const INFO_CONTENT: Record<InfoSlug, Record<Lang, InfoGuideContent>> = {
       metaKeywords: 'encoding, Base64, Base32, Ascii85, Unicode code points, URL encoding, Punycode, encoding guide',
       h1: 'Encoding Schemes',
       subtitle: 'How text and binary data are represented in encoded form',
-      intro: 'Encoding converts information from one format to another so it can be stored or transmitted reliably. Unlike encryption, encoding does not aim to keep data secret.',
+      intro:
+        'Encoding is the process of converting information from one representation into another so that computers, networks, and text protocols can store, transmit, and interpret it reliably. Crucially, encoding is not encryption: anyone who knows the public encoding standard can reverse the data instantaneously with no secret key. This guide explains the distinction between encoding, encryption, and hashing, and walks through the most widely used encoding schemes on the modern web.',
       ctaText: 'Convert between Text, Hex, Base64, Binary, and Decimal:',
       ctaLinkLabel: 'Open the Cipher Pipeline →',
       sections: [
         {
-          heading: 'What Is Encoding?',
-          paragraphs: ['Computers store numbers rather than letters. Encoding defines a reversible mapping between characters or binary bytes and a target representation such as UTF-8, Hex, or Base64.'],
+          heading: 'Encoding vs Encryption vs Hashing',
+          paragraphs: [
+            'Beginners frequently mix up these three terms, yet they serve completely different engineering purposes:',
+          ],
+          table: {
+            headers: ['Concept', 'Goal', 'Key Required?', 'Reversible?', 'Examples'],
+            rows: [
+              ['Encoding', 'Data compatibility & safe transport', 'No', 'Yes (by anyone)', 'UTF-8, Hex, Base64, URL encoding'],
+              ['Encryption', 'Confidentiality against adversaries', 'Yes (secret key)', 'Yes (with key)', 'AES-GCM, ChaCha20, Enigma, Affine'],
+              ['Hashing', 'Integrity & fixed-size fingerprints', 'No (HMAC uses key)', 'No (one-way)', 'SHA-256, BLAKE3, Argon2id'],
+            ],
+          },
         },
         {
           heading: 'Unicode Code Points & UTF-8',
-          paragraphs: ['Unicode assigns every character a unique code point (e.g. U+0041 for "A"). UTF-8 encodes those code points into 1 to 4 bytes while staying backward-compatible with ASCII.'],
+          paragraphs: [
+            'Computers do not store letters, punctuation, or emoji directly—they store numbers. Early computing relied on 7-bit ASCII, which represented only 128 English characters and control codes. To support every human writing system in one unified standard, Unicode assigns each character a unique numeric code point written in hexadecimal with a U+ prefix (for example, U+0041 for "A", U+00E9 for "é", and U+65E5 for "日").',
+            'UTF-8 is the dominant encoding that turns Unicode code points into raw bytes. It uses 1 byte for standard ASCII characters (keeping older systems compatible), 2 bytes for most European accented letters, 3 bytes for most East Asian scripts, and 4 bytes for emoji and supplementary symbols. Because UTF-8 is self-synchronizing and unambiguous, it powers over 98% of the modern web.',
+          ],
         },
         {
-          heading: 'Base64, Base32 & Hex',
-          paragraphs: ['Base64 represents arbitrary binary bytes using 64 printable ASCII characters (3 bytes become 4 characters). Hexadecimal represents each byte as two 0–F digits.'],
+          heading: 'Binary, Decimal & Hexadecimal Representations',
+          paragraphs: [
+            'Every byte consists of 8 bits (values 0 through 255). Writing out long binary strings like "01001000 01101001" is error-prone for humans, so engineers routinely use hexadecimal (base 16). Each hex digit represents exactly 4 bits (a nibble), meaning every byte maps cleanly to two characters from 0–9 and A–F. Decimal (base 10) lists each byte’s numeric value directly, which is helpful for classroom demonstrations and modular arithmetic.',
+          ],
+        },
+        {
+          heading: 'Base64, Base32 & Ascii85',
+          paragraphs: [
+            'Many legacy protocols—such as email (SMTP), JSON APIs, and URLs—were designed around printable text rather than arbitrary binary bytes. Base64 solves this by taking groups of 3 raw bytes (24 bits), splitting them into four 6-bit numbers, and mapping each number to one of 64 printable ASCII characters (A–Z, a–z, 0–9, +, /), using "=" as trailing padding. The tradeoff is a modest ~33% size overhead.',
+            'Base32 narrows the alphabet to 32 unambiguous uppercase letters and digits (A–Z, 2–7), making it resilient to case-insensitive filesystems and human transcription (commonly used for TOTP two-factor secrets). Ascii85 (Base85) packs 4 bytes into 5 printable characters, trimming overhead from 33% down to 25% in formats like PDF and Git patches.',
+          ],
           table: {
-            headers: ['Scheme', 'Alphabet Size', 'Use Case'],
+            headers: ['Scheme', 'Alphabet Size', 'Size Overhead', 'Common Use Cases'],
             rows: [
-              ['Hexadecimal', '16 (0–9, A–F)', 'Debugging, hashes, raw byte inspection'],
-              ['Base32', '32 (A–Z, 2–7)', 'Case-insensitive tokens, TOTP secrets'],
-              ['Base64', '64 (A–Z, a–z, 0–9, +/)', 'Email attachments, data URIs, API payloads'],
-              ['URL Encoding', '%XX percent-escapes', 'Safe query parameters and paths in URLs'],
+              ['Hexadecimal', '16 (0–9, A–F)', '100% (2×)', 'Debugging, hashes, RC4 ciphertext inspection'],
+              ['Base32', '32 (A–Z, 2–7)', '60%', 'TOTP secrets, case-insensitive identifiers'],
+              ['Base64', '64 (A–Z, a–z, 0–9, +/)', '33%', 'Data URIs, email attachments, API payloads'],
+              ['Ascii85', '85 printable ASCII', '25%', 'PDF streams, compact binary-in-text formats'],
+              ['URL Encoding', '%XX percent-escapes', 'Variable', 'Query parameters and non-ASCII URL paths'],
             ],
           },
+        },
+        {
+          heading: 'URL Encoding & Punycode',
+          paragraphs: [
+            'Uniform Resource Locators (URLs) reserve certain characters (like ?, &, =, /, and #) for structural syntax. Percent-encoding (URL encoding) converts spaces and reserved or non-ASCII bytes into a "%" sign followed by two hexadecimal digits—for instance, turning a space into "%20". Similarly, Punycode (defined by RFC 3492) encodes internationalized domain names containing accented, Cyrillic, Arabic, or CJK characters into ASCII strings prefixed with "xn--", keeping the global Domain Name System compatible with legacy ASCII infrastructure.',
+          ],
+        },
+        {
+          heading: 'Why Encoding Matters in Cipher Pipelines',
+          paragraphs: [
+            'When chaining classical and byte-oriented ciphers such as RC4, ciphertext bytes frequently fall outside printable ASCII. If you try to render those bytes directly as UTF-8 text, invalid sequences turn into replacement characters (), permanently corrupting the output if copied. Switching the Viewer node in rot-13.com to Hex, Base64, Binary, or Decimal preserves every single bit losslessly, letting you inspect, copy, share, and reverse-propagate binary ciphertext cleanly.',
+          ],
         },
       ],
     },
@@ -1047,27 +1133,69 @@ export const INFO_CONTENT: Record<InfoSlug, Record<Lang, InfoGuideContent>> = {
       metaKeywords: 'Polybius square ciphers, Polybius square, Bifid cipher, ADFGX cipher, Nihilist cipher, Tap code, Trifid cipher',
       h1: 'Polybius Square Ciphers',
       subtitle: 'Guide, history, and the Polybius square cipher family',
-      intro: 'The Polybius square replaces each letter of the alphabet with a pair of digits indicating its row and column in a 5×5 grid, forming the basis of Bifid, ADFGX, Nihilist, and Tap code.',
+      intro:
+        'The Polybius square (also known as the Polybius checkerboard) is a classical grid-based substitution system attributed to the ancient Greek historian Polybius in the second century BCE. Originally conceived for long-distance optical signaling using torches, the square replaces every letter of an alphabet with a pair of coordinates indicating its row and column inside a 5×5 grid. Over the next two millennia, that simple two-number trick evolved into an entire family of historically important ciphers—including the Bifid, Trifid, Nihilist, ADFGX/ADFGVX, and Tap code ciphers.',
       ctaText: 'Try the Bifid Polybius square cipher interactively:',
       ctaLinkLabel: 'Open Bifid Cipher Tool →',
       sections: [
         {
-          heading: 'What Is a Polybius Square?',
-          paragraphs: ['A 5×5 grid holds 25 cells (typically merging I and J). Each letter maps to its (row, column) coordinate, turning text into pairs of digits 1–5.'],
-          callout: { title: 'Example', body: 'Row 2, Column 1 → "21" (F in the standard square). I and J share one cell.' },
-        },
-        {
-          heading: 'The Polybius Cipher Family',
-          paragraphs: ['Several famous historical ciphers build directly on the Polybius square:'],
+          heading: 'How the 5×5 Polybius Square Works',
+          paragraphs: [
+            'A standard 5×5 Polybius square contains 25 cells, while the modern English alphabet contains 26 letters. By convention, the letters I and J share a single cell so that every remaining letter receives a unique (row, column) pair numbered 1 through 5. Encryption reads row first and column second; decryption looks up each coordinate pair back inside the same grid.',
+            'Adding a secret keyword creates a keyed Polybius square: unique letters of the keyword fill the top rows first, followed by the remaining unused letters in alphabetical order. That simple twist multiplies the possible grid layouts to 25! (over 15 septillion permutations), though a standalone Polybius square remains vulnerable to frequency analysis.',
+          ],
           table: {
-            headers: ['Cipher', 'Key Idea'],
+            headers: ['Row / Col', '1', '2', '3', '4', '5'],
             rows: [
-              ['Bifid Cipher', 'Separates row and column coordinates within a period and recombines them (Félix Delastelle, 1901).'],
-              ['ADFGX / ADFGVX', 'Uses letters A, D, F, G, X as coordinates followed by columnar transposition (WWI Germany).'],
-              ['Nihilist Cipher', 'Adds a numeric keyword to Polybius coordinates.'],
-              ['Tap Code', 'Communicates row/column pairs via taps or flashes (used by prisoners).'],
+              ['1', 'A', 'B', 'C', 'D', 'E'],
+              ['2', 'F', 'G', 'H', 'I/J', 'K'],
+              ['3', 'L', 'M', 'N', 'O', 'P'],
+              ['4', 'Q', 'R', 'S', 'T', 'U'],
+              ['5', 'V', 'W', 'X', 'Y', 'Z'],
             ],
           },
+          callout: { title: 'Worked Coordinate Example', body: 'Standard Square: H(2,3) E(1,5) L(3,1) L(3,1) O(3,4)  →  23 15 31 31 34' },
+        },
+        {
+          heading: 'Origins in Ancient Optical Telegraphy',
+          paragraphs: [
+            'Polybius described a remarkable signaling system designed to transmit arbitrary messages across hills at night. Two stations each held five torches in their left hand (for the row) and five in their right hand (for the column). Holding up two torches on the left and one on the right signaled the Greek letter located at row 2, column 1. By compressing an entire alphabet into just five signal levels, Polybius foreshadowed both modern coordinate encoding and digital telecommunications.',
+          ],
+        },
+        {
+          heading: 'The Polybius Square Cipher Family',
+          paragraphs: [
+            'Because a plain Polybius square doubles message length and leaves single-letter frequencies exposed, later cryptographers used it as a building block inside stronger compound ciphers:',
+          ],
+          table: {
+            headers: ['Cipher', 'Historical Era / Inventor', 'How It Extends the Square'],
+            rows: [
+              ['Bifid Cipher', 'Félix Delastelle (c. 1901)', 'Separates rows and columns within each Period block, concatenates them, and re-pairs coordinates into new letters.'],
+              ['Trifid Cipher', 'Félix Delastelle (c. 1901)', 'Expands the 2D 5×5 square into a 3D 3×3×3 cube (27 cells), producing three coordinates per letter for stronger fractionation.'],
+              ['ADFGX / ADFGVX', 'WWI German Army (1918)', 'Labels rows and columns with distinct Morse letters (A, D, F, G, V, X) and adds a keyed columnar transposition.'],
+              ['Nihilist Cipher', '19th-Century Russia', 'Converts both plaintext and a repeating keyword to Polybius pairs, then adds the two-digit numbers together.'],
+              ['Tap Code', 'Historical / POW Signaling', 'Replaces I/J or C/K and taps row count, pauses, and taps column count through walls or pipes.'],
+            ],
+          },
+        },
+        {
+          heading: 'Fractionation: Why Splitting Coordinates Matters',
+          paragraphs: [
+            'The greatest leap in the Polybius family was fractionation, introduced by Delastelle’s Bifid cipher. When you turn a 5-letter block into 5 row digits and 5 column digits, then read pairs across instead of vertically, each resulting ciphertext letter merges one coordinate from two different plaintext letters. That single step breaks the one-to-one fingerprint exploited by basic frequency analysis, turning a simple grid into a genuinely challenging classical cipher.',
+          ],
+        },
+        {
+          heading: 'Cryptanalysis & Modern Puzzle Use',
+          paragraphs: [
+            'Even with fractionation or added transposition, Polybius-family ciphers are historical systems rather than secure modern encryption. ADFGVX was famously cracked by French cryptanalyst Georges Painvin during World War I, and modern computers break Bifid and Nihilist ciphers quickly with hill-climbing and simulated annealing algorithms.',
+            'Today, the Polybius square remains a favorite across geocaching puzzles, escape rooms, scouting activities, and introductory cryptography courses because it requires nothing more than pencil, paper, and a 5×5 grid.',
+          ],
+          bullets: [
+            'Notice pairs of digits strictly between 1 and 5? Suspect a standard Polybius square or Tap code.',
+            'Notice only the letters A, D, F, G, X (or V)? Suspect an ADFGX/ADFGVX cipher.',
+            'Notice even-length streams of two-digit numbers ranging from 22 to 110? Suspect a Nihilist cipher.',
+            'Use our interactive Bifid Cipher tool to test custom keywords, periods, and 25-character squares live in your browser.',
+          ],
         },
       ],
     },
