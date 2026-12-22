@@ -98,10 +98,46 @@ export const TOOL_DEEP_DIVES: Record<string, Record<Lang, ToolDeepDive>> = {
         },
       ],
       faq: [
-        { q: 'Why is ROT13 its own inverse?', a: 'Because 13 + 13 = 26, which wraps completely around the 26-letter Latin alphabet and lands back on the original character.' },
-        { q: 'Does ROT13 change numbers or punctuation?', a: 'Standard ROT13 only rotates A–Z and a–z. Digits, spaces, punctuation, and emoji remain unchanged. Switch to ROT18 or ROT47 to rotate digits or symbols.' },
-        { q: 'Is ROT13 encryption safe for passwords?', a: 'No. ROT13 has no secret key and offers zero security. Use strong, modern cryptography (such as AES-GCM or Argon2 for password hashing) instead.' },
-        { q: 'Does rot-13.com send my text to a server?', a: 'Never. All ROT13 encoding and decoding executes locally inside your browser using JavaScript, with zero backend transmission or logging.' },
+        {
+          q: 'What is ROT13 and how does it work?',
+          a: 'ROT13 ("rotate by 13 places") substitutes each Latin letter with the letter 13 positions later in the 26-letter alphabet, wrapping from Z back to A. Because 13 is half of 26, applying ROT13 twice returns the original text, so encoding and decoding use the exact same step.',
+        },
+        {
+          q: 'Is ROT13 secure enough for passwords or sensitive data?',
+          a: 'No. ROT13 has no secret key and provides zero cryptographic security. Anyone can decode it instantly. Never use it for passwords, API tokens, or confidential data; use modern encryption instead.',
+        },
+        {
+          q: 'How do I decode ROT13 text?',
+          a: 'Paste the ROT13 ciphertext into the tool and run it through the decoder (or the same encoder, since ROT13 is self-inverse). The original plaintext appears immediately, entirely in your browser.',
+        },
+        {
+          q: 'Why is ROT13 its own inverse?',
+          a: 'Because shifting by 13 twice equals a full 26-letter rotation, which lands back on the starting letter. That makes one ROT13 pass both encode and decode.',
+        },
+        {
+          q: 'Does ROT13 change numbers, spaces, or punctuation?',
+          a: 'Standard ROT13 only rotates A–Z and a–z. Digits, spaces, punctuation, and emoji stay unchanged. Use ROT18 or ROT47 if you need digits or symbols rotated too.',
+        },
+        {
+          q: "What's the difference between ROT13 and the Caesar cipher?",
+          a: 'ROT13 is a specific Caesar cipher with a fixed shift of 13. The classic Caesar cipher historically used a shift of 3, and Caesar ciphers can use any shift value.',
+        },
+        {
+          q: 'Where is ROT13 commonly used?',
+          a: 'Hiding movie spoilers, forum punchlines, geocaching puzzle clues, ARG hints, CTF warm-ups, and introductory programming lessons — anywhere you want a casual "speed bump" rather than real secrecy.',
+        },
+        {
+          q: 'Does rot-13.com send my text to a server?',
+          a: 'Never. All encoding and decoding runs 100% client-side in your browser with JavaScript; nothing is transmitted, logged, or stored.',
+        },
+        {
+          q: 'What are ROT5, ROT18, and ROT47?',
+          a: 'Rotation variants supported by the tool: ROT5 rotates digits 0–9, ROT18 combines ROT13 (letters) with ROT5 (digits), and ROT47 rotates all 94 printable ASCII characters. Like ROT13, each is self-inverse.',
+        },
+        {
+          q: 'Can I edit the output directly to reverse the transformation?',
+          a: 'Yes. The bidirectional workspace updates both input and output as you type, so editing the output box reverse-propagates back into the input instantly.',
+        },
       ],
     },
     es: {
@@ -244,10 +280,46 @@ export const TOOL_DEEP_DIVES: Record<string, Record<Lang, ToolDeepDive>> = {
         },
       ],
       faq: [
-        { q: 'Why does "AAAAA" encrypt to "BDZGO"?', a: 'With Enigma I, Rotors I-II-III, Reflector B, Ring AAA, Start AAA, and an empty plugboard, the right rotor steps to B, C, D, E, F for each letter, producing the classic historical test vector BDZGO.' },
-        { q: 'Why can an Enigma letter never encrypt to itself?', a: 'Because the reflector always wires each input contact to a different output contact, and the return path through the rotors and plugboard is symmetric.' },
-        { q: 'Is Enigma secure today?', a: 'No. Enigma was broken in the 1940s and can be brute-forced on modern hardware. Use this simulator strictly for historical study, education, and puzzles.' },
-        { q: 'How do I format plugboard pairs?', a: 'Enter two-letter pairs separated by spaces, such as "AB CD EF". Each letter may appear in at most one pair, up to 10 pairs total.' },
+        {
+          q: 'What is the Enigma machine?',
+          a: 'The Enigma machine is a famous electro-mechanical cipher device patented by Arthur Scherbius in 1918 and used extensively by Nazi Germany during World War II. It scrambles plaintext through rotors, a plugboard (Steckerbrett), and a reflector, producing a different substitution alphabet on every keypress.',
+        },
+        {
+          q: 'How does an Enigma machine work?',
+          a: "Pressing a key sends current through the plugboard, then through a chain of rotors to a reflector and back again, lighting a lampboard letter. Each keypress steps the rotors forward, so the substitution changes constantly—unlike simple ciphers where one letter always maps to the same substitute.",
+        },
+        {
+          q: "Why can't an Enigma letter encrypt to itself?",
+          a: "The reflector always wires each input contact to a different output contact, and the return path is symmetric. This mathematical property guaranteed that no letter ever encrypted to itself—a weakness cryptanalysts at Bletchley Park exploited.",
+        },
+        {
+          q: 'What are Enigma rotors and what do ring settings do?',
+          a: 'Rotors are wired wheels that apply scrambled letter permutations. Ring settings (Ringstellung) offset the rotor wiring relative to the alphabet ring, shifting where turnover notches land and changing the internal substitution for every letter.',
+        },
+        {
+          q: 'What is the plugboard (Steckerbrett)?',
+          a: 'The plugboard swaps pairs of letters before and after the rotor stack—for example "AB" swaps A↔B. Up to 10 pairs can be configured, and no letter may appear in more than one pair. It massively multiplies Enigma\u2019s keyspace.',
+        },
+        {
+          q: 'What is the difference between Enigma I, M3, and M4?',
+          a: 'Enigma I is the standard Wehrmacht 3-rotor model. M3 is the Kriegsmarine 3-rotor naval version with wheels VI–VIII. M4 is the 4-rotor U-boat model, adding a non-stepping Greek wheel (Beta or Gamma) and a thin reflector (B-thin or C-thin) for extra security.',
+        },
+        {
+          q: 'Is Enigma still secure today?',
+          a: 'No. Enigma was broken during World War II at Bletchley Park and can be brute-forced instantly on modern hardware. Use our simulator strictly for historical study, education, CTF puzzles, and classical cryptography demonstrations—not for real secrets.',
+        },
+        {
+          q: 'Why does "AAAAA" encrypt to "BDZGO"?',
+          a: 'With Enigma I, Rotors I–II–III, Reflector B, rings AAA, start positions AAA, and an empty plugboard, the right rotor steps to B, C, D, E, F across five letters. This reproduces the well-known historical test vector "BDZGO" letter for letter.',
+        },
+        {
+          q: 'How do I decrypt an Enigma message?',
+          a: 'Decryption is identical to encryption: set the simulator to exactly the same model, rotor order, ring settings, start positions, reflector, and plugboard pairs used during encryption, then type the ciphertext. Because of the reflector\u2019s symmetry, the original plaintext lights up.',
+        },
+        {
+          q: 'Does my Enigma data leave my browser?',
+          a: 'Never. Every rotor calculation, plugboard swap, and reflector mapping runs locally in JavaScript inside your browser. Your settings and messages are never transmitted to a server, logged, or stored.',
+        },
       ],
     },
     es: {
@@ -368,6 +440,11 @@ export const TOOL_DEEP_DIVES: Record<string, Record<Lang, ToolDeepDive>> = {
         },
       ],
       faq: [
+        { q: 'What is the Affine cipher encryption formula?', a: 'E(x) = (a·x + b) mod 26, where x is the plaintext letter index (A=0 … Z=25), a is the multiplier (must be coprime with 26), and b is the additive shift. Our tool applies this formula automatically.' },
+        { q: 'How do I find the modular inverse of a mod 26?', a: 'Find the number a⁻¹ such that (a × a⁻¹) mod 26 = 1. For small values you can search multiples of a until one is 1 more than a multiple of 26 (e.g. 5 × 21 = 105 = 4 × 26 + 1, so 5⁻¹ = 21); for larger values use the extended Euclidean algorithm. Only coprime a values have an inverse.' },
+        { q: 'How do I decrypt an Affine cipher without knowing the key?', a: 'Try all 12 valid coprime multipliers × 26 shifts = 312 possible keys (brute force), or use frequency analysis by matching the two most frequent ciphertext letters to common plaintext letters and solving the resulting linear congruences.' },
+        { q: 'Does the Affine cipher preserve uppercase, lowercase, and punctuation?', a: 'Yes. Non-alphabetic characters such as spaces, digits, and punctuation are left unchanged, and letter case is preserved.' },
+        { q: 'Can the shift b be negative or larger than 25?', a: 'Because everything is modulo 26, any integer b works—negative values and values above 25 wrap around, so b = -1 is equivalent to b = 25. Our tool accepts b from 0 to 25.' },
         { q: 'What happens if a is not coprime with 26?', a: 'Multiple plaintext letters collide into the same ciphertext letter, making unique decryption impossible. Our tool restricts a to the 12 valid coprime values.' },
         { q: 'How many possible keys does the Affine cipher have?', a: 'Exactly 12 × 26 = 312 total keys, including the trivial identity transformation (a = 1, b = 0).' },
         { q: 'How do I recover Caesar or ROT13 using Affine?', a: 'Set multiplier a = 1 and choose your desired shift b (for ROT13, set a = 1 and b = 13).' },
@@ -482,10 +559,15 @@ export const TOOL_DEEP_DIVES: Record<string, Record<Lang, ToolDeepDive>> = {
         },
       ],
       faq: [
-        { q: 'Why does the Polybius square merge I and J?', a: 'A 5×5 grid has 25 cells while the English alphabet has 26 letters. Merging I and J is the classic convention so every letter fits cleanly into a single square.' },
+        { q: 'Why does the Polybius square merge I and J?', a: 'A 5×5 grid has 25 cells while the English alphabet has 26 letters. Merging I and J into one cell is the classic convention so every letter fits cleanly into a single square.' },
+        { q: 'What does Period mean in Bifid?', a: 'The Period is the block size: how many letters are fractionated together before the coordinates are recombined. A period of 5 mixes letters in blocks of 5; Period 0 treats the whole message as one single block.' },
         { q: 'What does Period = 0 mean?', a: 'Setting Period to 0 applies Bifid fractionation across the entire message as one single block instead of chunking it into smaller groups.' },
         { q: 'Who invented the Bifid cipher?', a: 'French cryptographer Félix Delastelle invented the Bifid cipher around 1901, along with the related Trifid and Four-square ciphers.' },
-        { q: 'How does Bifid compare to the Trifid cipher?', a: 'Bifid uses a 2D 5×5 grid (2 coordinates per letter), while Trifid extends the exact same fractionation idea to a 3D 3×3×3 cube (3 coordinates per letter).' },
+        { q: 'How does Bifid compare to the Trifid cipher?', a: 'Bifid uses a 2D 5×5 grid (2 coordinates per letter), while Trifid extends the same fractionation idea to a 3D 3×3×3 cube (3 coordinates per letter).' },
+        { q: 'Do sender and receiver need the same keyword and period?', a: 'Yes. Decryption requires the exact same 5×5 Polybius square (keyword), the same Period, and the same I/J convention; otherwise decryption produces unreadable text.' },
+        { q: 'Is Bifid the same as the Polybius square cipher?', a: 'No. Polybius replaces each letter with its own coordinate pair (ciphertext twice as long). Bifid uses the same square but adds fractionation—row and column lines are concatenated and regrouped into new pairs—so ciphertext length matches plaintext.' },
+        { q: 'Can Bifid be broken without the keyword?', a: 'Without the keyword you must search over possible 5×5 squares, which needs a longer message and a much heavier search than a period sweep. With the keyword known, Bifid can still be broken by frequency and digraph analysis plus simulated annealing.' },
+        { q: 'Is the Bifid cipher secure enough for modern data?', a: 'No. Bifid is a historical, educational cipher. Modern computers can break short-period Bifid messages with statistical search algorithms; use it for learning and puzzles, not sensitive data.' },
       ],
     },
     es: {
@@ -588,6 +670,10 @@ export const TOOL_DEEP_DIVES: Record<string, Record<Lang, ToolDeepDive>> = {
         { q: 'What is the difference between the 24-letter and 26-letter variants?', a: 'The classic 1605 24-letter variant merges I with J and U with V. The modern 26-letter variant gives every English letter its own unique 5-bit code.' },
         { q: 'Can I use 0 and 1 instead of A and B?', a: 'Yes. Toggle the Symbols control in the brick settings to switch between A/B and 0/1 output seamlessly.' },
         { q: 'Is Bacon’s cipher the same as ASCII binary?', a: 'No. ASCII uses 7 or 8 bits per character with A starting at 65 (01000001). Bacon’s cipher starts at A = 00000 and uses only 5 bits.' },
+        { q: 'Does whitespace between 5-symbol groups matter when decoding?', a: 'No. Whitespace between 5-character groups is ignored, so "AAAAA AAAAB" and "AAAAAAAAAB" both decode cleanly to "AB".' },
+        { q: 'Is Bacon’s cipher a true secret-key cipher?', a: 'No. It is a fixed encoding without a secret key. Anyone who recognizes the two-symbol pattern can recover the plaintext immediately using the standard lookup table.' },
+        { q: 'Who invented Bacon’s cipher?', a: 'Sir Francis Bacon created it in 1605 as an early form of steganography, hiding secret messages inside normal printed text using two different typefaces.' },
+        { q: 'Is Bacon’s cipher secure enough for sensitive data?', a: 'No. Use it for geocaching, ARGs, cryptography history lessons, and creative puzzles—never for protecting private or confidential data.' },
       ],
     },
     es: {
@@ -690,6 +776,10 @@ export const TOOL_DEEP_DIVES: Record<string, Record<Lang, ToolDeepDive>> = {
         { q: 'What happens if I reuse an RC4 key for two messages?', a: 'Reusing the same key generates the identical keystream. XORing both ciphertexts cancels the keystream and reveals the XOR of the two plaintexts—a catastrophic "two-time pad" failure.' },
         { q: 'Why is RC4 prohibited in modern TLS?', a: 'Multiple statistical biases in the keystream allow attackers to recover repeated secrets (such as HTTP cookies) across many connections. RFC 7465 formally bans RC4 in TLS.' },
         { q: 'Is RC4 symmetric?', a: 'Yes. Encryption and decryption perform the exact same XOR operation with the exact same key and RC4-dropN setting.' },
+        { q: 'What key lengths does RC4 support?', a: 'RC4 accepts variable-length keys from 1 to 256 bytes (roughly 8 to 2048 bits); typical real-world keys range from 40 to 128 bits (5–16 bytes). Our tool accepts keys in Text, Hex, or Base64 format.' },
+        { q: 'What is RC4-dropN, and which value should I use?', a: 'RC4-dropN discards the first N bytes of keystream before XORing plaintext, mitigating early-byte biases. Common values are 256, 768, or 3072 bytes. No drop value makes RC4 safe for real-world security.' },
+        { q: 'Can RC4 be used for file encryption?', a: 'No. RC4 is cryptographically broken and should never be used to protect files or sensitive data. Use AES-GCM or ChaCha20-Poly1305 for modern authenticated symmetric encryption.' },
+        { q: 'Where was RC4 historically used?', a: 'RC4 was widely used in WEP/WPA Wi-Fi security, early SSL/TLS, BitTorrent obfuscation, RDP, and legacy PDF encryption before its weaknesses led to deprecation.' },
       ],
     },
     es: {

@@ -42,6 +42,21 @@ const pageTitle = directionOverride
   : preset.title;
 const pageH1 = `${preset.h1}${modeSuffix}`;
 const deepDive = TOOL_DEEP_DIVES[preset.slug]?.[lang];
+
+const faqSchema = deepDive?.faq?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: deepDive.faq.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: a,
+        },
+      })),
+    }
+  : null;
 ---
 
 <Layout
@@ -50,6 +65,7 @@ const deepDive = TOOL_DEEP_DIVES[preset.slug]?.[lang];
   description={preset.metaDescription}
   keywords={preset.keywords}
   canonicalPath={`/tools/${routeSlug}`}
+  jsonLdExtra={faqSchema ? [faqSchema] : undefined}
 >
   <section class="border-b border-[var(--border-card)] bg-[var(--bg-card)] px-4 py-5">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">

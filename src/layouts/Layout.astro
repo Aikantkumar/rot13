@@ -19,6 +19,7 @@ interface Props {
   canonicalPath?: string;
   ogImage?: string;
   jsonLd?: Record<string, unknown>;
+  jsonLdExtra?: Record<string, unknown>[];
   lang?: Lang;
 }
 
@@ -142,6 +143,11 @@ const homeHref = translatePath('/');
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {
+      Astro.props.jsonLdExtra?.map((extra, i) => (
+        <script key={i} type="application/ld+json" set:html={JSON.stringify(extra)} />
+      ))
+    }
   </head>
   <body class="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
     <div class="min-h-screen border-[6px] border-black dark:border-neutral-800">
