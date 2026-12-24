@@ -107,7 +107,12 @@ const homeHref = translatePath('/');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="rot-13" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="robots" content="index, follow" />
     <meta name="keywords" content={keywords} />
@@ -156,12 +161,10 @@ const homeHref = translatePath('/');
         <div class="flex items-center gap-3 shrink-0">
           <a
             href={homeHref}
-            class="inline-flex items-center gap-2 font-black tracking-tight text-white no-underline hover:opacity-90"
+            class="inline-flex items-center gap-2 no-underline hover:opacity-90"
           >
-            <span class="bg-[#e91d2a] px-2 py-0.5 text-sm font-black tracking-wider text-white">
-              ROT 13
-            </span>
-            <span class="text-sm font-bold tracking-wide text-neutral-300">rot-13.com</span>
+            <img src="/favicon-96x96.png" alt="ROT 13 logo" width="32" height="32" />
+            <span class="text-sm font-bold tracking-wide text-white">rot-13.com</span>
           </a>
           <span class="hidden text-xs text-neutral-400 sm:inline">
             {t('site.tagline')}
